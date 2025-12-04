@@ -12,6 +12,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { useUserLoginMutation } from "@/redux/features/auth/authApi";
 import { Eye, EyeOff } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { FieldValues, SubmitHandler, useForm } from "react-hook-form";
@@ -99,12 +100,21 @@ const Login = () => {
                 </FormItem>
               )}
             />
-
             <Button type="submit" className="w-full">
               Login
             </Button>
           </form>
         </Form>
+        <div className="text-center text-sm mt-5">
+          Don&apos;t have an account?{" "}
+          <Link
+            href="/register"
+            replace
+            className="underline underline-offset-4"
+          >
+            Register
+          </Link>
+        </div>
       </div>
     </div>
   );

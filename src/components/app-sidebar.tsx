@@ -43,7 +43,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       { title: "Dashboard", url: "/dashboard/doctor", icon: Home },
       {
         title: "Listings",
-        url: "/dashboard/guide/listings",
+        url: "/dashboard/guide/tour",
         icon: ClipboardList,
       },
       {
