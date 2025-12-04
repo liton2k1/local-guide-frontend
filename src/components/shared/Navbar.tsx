@@ -12,11 +12,10 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-// import UserMenu from "@/components/user-menu";
-// import ModeToggle from "./ModeToggle";
 import { Command } from "lucide-react";
 import { ModeToggle } from "./ModeToggle";
-// import { useGetMYProfileQuery } from "@/redux/features/myProfile";
+import { useGetMeQuery } from "@/redux/features/user/userApi";
+import UserMenu from "../nav-user";
 
 const navigationLinks = [
   { href: "/", label: "Home" },
@@ -24,11 +23,15 @@ const navigationLinks = [
   { href: "/contact", label: "Contact" },
   { href: "/service", label: "Service" },
   { href: "/price", label: "Price" },
+  { href: "/explore-tour", label: "Explore Tour" },
+  { href: "/register", label: "Register" },
+  { href: "/login", label: "Login" },
 ];
 
 const Navbar = () => {
-  //   const { data: profileData } = useGetMYProfileQuery(null);
-  //   const user = profileData?.data;
+  const { data: profileData } = useGetMeQuery(null);
+  const user = profileData?.data;
+  // console.log("User data ==>", user);
 
   return (
     <header className="bg-white dark:bg-gray-900 border-b sticky top-0 z-50">
@@ -125,7 +128,7 @@ const Navbar = () => {
 
         {/* RIGHT SIDE */}
         <div className="flex items-center gap-4">
-          {/* <UserMenu user={user} /> */}
+          <UserMenu user={user} />
           <ModeToggle />
         </div>
       </div>

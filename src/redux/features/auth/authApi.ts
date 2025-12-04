@@ -5,7 +5,7 @@ export const authApi = baseApi.injectEndpoints({
     endpoints: (build) => ({
         userRegister: build.mutation({
             query: (registerData) => ({
-                url: '/user/create-patient',
+                url: '/user/register',
                 method: 'POST',
                 body: registerData,
             }),
@@ -16,6 +16,14 @@ export const authApi = baseApi.injectEndpoints({
                 url: "/auth/login",
                 method: 'POST',
                 body: loginData,
+            }),
+            invalidatesTags: ["Auth"],
+        }),
+
+        logout: build.mutation({
+            query: () => ({
+                url: "/auth/logout",
+                method: "POST",
             }),
             invalidatesTags: ["Auth"],
         }),
@@ -50,6 +58,7 @@ export const authApi = baseApi.injectEndpoints({
 export const {
     useUserRegisterMutation,
     useUserLoginMutation,
+    useLogoutMutation,
     useChangePasswordMutation,
     useForgotPasswordMutation,
     useResetPasswordMutation,

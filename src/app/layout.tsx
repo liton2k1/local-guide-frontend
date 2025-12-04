@@ -27,7 +27,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <Toaster position="top-right" richColors closeButton />
+      <Toaster position="top-right" richColors={true} />
       <Providers>
         <body
           className={`${geistSans.variable} ${geistMono.variable} antialiased`}

@@ -1,91 +1,119 @@
 "use client";
-import { CircleUser, EllipsisVertical, LogOut, Settings } from "lucide-react";
+
+import { LogOutIcon, LayoutDashboard, User, Mail } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  useSidebar,
-} from "@/components/ui/sidebar";
+import { useRouter } from "next/navigation";
+import { useAppDispatch } from "@/redux/hooks";
+import Image from "next/image";
+import profile from "../../public/images/profile.png";
+import { authApi, useUserLoginMutation } from "@/redux/features/auth/authApi";
 
-export function NavUser() {
-  const { isMobile } = useSidebar();
+interface UserMenuProps {
+  user?: {
+    name?: string;
+    email?: string;
+    profilePic?: string;
+    role?: "ADMIN" | "GUIDE" | "TOURIST";
+  };
+}
 
-  const user = {
-    name: "Liton Mia",
-    email: "liton@gmail.com",
-    avatar: "/avatars/shadcn.jpg",
+export default function UserMenu({ user }: UserMenuProps) {
+  const router = useRouter();
+
+  const [logout] = useUserLoginMutation();
+  const dispatch = useAppDispatch();
+
+  const handleLogout = async () => {
+    await logout(undefined);
+    dispatch(authApi.util.resetApiState());
+  };
+
+  const handleDashboard = () => {
+    if (!user?.role) return;
+    switch (user.role) {
+      case "ADMIN":
+        router.push("/dashboard/admin");
+        break;
+      case "GUIDE":
+        router.push("/dashboard/guide");
+        break;
+      case "TOURIST":
+        router.push("/dashboard/tourist");
+        break;
+      default:
+        break;
+    }
   };
 
   return (
-    <SidebarMenu>
-      <SidebarMenuItem>
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <SidebarMenuButton
-              size="lg"
-              className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
-            >
-              <Avatar className="h-8 w-8 rounded-lg">
-                <AvatarImage src={user.avatar} alt={user.name} />
-                <AvatarFallback className="rounded-full">LM</AvatarFallback>
-              </Avatar>
-              <div className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-medium">{user.name}</span>
-                <span className="truncate text-xs">{user.email}</span>
-              </div>
-              <EllipsisVertical className="ml-auto size-4" />
-            </SidebarMenuButton>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent
-            className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
-            side={isMobile ? "bottom" : "right"}
-            align="end"
-            sideOffset={4}
-          >
-            <DropdownMenuLabel className="p-0 font-normal">
-              <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                <Avatar className="h-8 w-8 rounded-lg">
-                  <AvatarImage src={user.avatar} alt={user.name} />
-                  <AvatarFallback className="rounded-full">LM</AvatarFallback>
-                </Avatar>
-                <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-medium">{user.name}</span>
-                  <span className="truncate text-xs">{user.email}</span>
-                </div>
-              </div>
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Avatar>
+          <AvatarImage src={user?.profilePic || "/default-avatar.png"} />
+          <AvatarFallback>
+            <AvatarFallback>
+              <Image src={profile} alt="profile" />
+            </AvatarFallback>
+          </AvatarFallback>
+        </Avatar>
+      </DropdownMenuTrigger>
+
+      <DropdownMenuContent className="max-w-64" align="end">
+        {user ? (
+          <>
+            {/* USER INFO */}
+            <DropdownMenuLabel className="flex items-center gap-2">
+              <User size={16} className="opacity-60" />
+              <span className="font-medium">{user.name || "Unnamed User"}</span>
             </DropdownMenuLabel>
+
+            <DropdownMenuLabel className="flex items-center gap-2">
+              <Mail size={16} className="opacity-60" />
+              <span className="text-sm text-muted-foreground">
+                {user.email || "No email"}
+              </span>
+            </DropdownMenuLabel>
+
             <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem>
-                <CircleUser />
-                Profile
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem>
-                <Settings />
-                Settings
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-            </DropdownMenuGroup>
-            <DropdownMenuItem>
-              <LogOut />
-              Log out
+
+            {/* DASHBOARD */}
+            <DropdownMenuItem
+              className="flex items-center gap-2 cursor-pointer"
+              onClick={handleDashboard}
+            >
+              <LayoutDashboard size={16} className="opacity-60" />
+              <span>Dashboard</span>
             </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </SidebarMenuItem>
-    </SidebarMenu>
+
+            <DropdownMenuSeparator />
+
+            {/* LOGOUT */}
+            <DropdownMenuItem
+              className="flex items-center gap-2"
+              onClick={handleLogout}
+            >
+              <LogOutIcon size={16} className="opacity-60" />
+              <span>Logout</span>
+            </DropdownMenuItem>
+          </>
+        ) : (
+          <DropdownMenuItem
+            className="flex items-center gap-2 cursor-pointer"
+            onClick={() => router.push("/login")}
+          >
+            <User size={16} className="opacity-60" />
+            <span>Login</span>
+          </DropdownMenuItem>
+        )}
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
