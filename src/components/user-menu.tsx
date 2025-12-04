@@ -18,10 +18,10 @@ import {
 } from "@/components/ui/sidebar";
 import { useRouter } from "next/navigation";
 import { useAppDispatch } from "@/redux/hooks";
-// import { authApi } from "@/redux/features/authApi";
 import profile from "../../public/images/profile.png";
 import Image from "next/image";
 import { authApi } from "@/redux/features/auth/authApi";
+import { toast } from "sonner";
 
 export function NavUser({
   user,
@@ -35,10 +35,12 @@ export function NavUser({
   const { isMobile } = useSidebar();
   const router = useRouter();
   const dispatch = useAppDispatch();
+  const [logout] = authApi.useLogoutMutation();
 
   const handleLogout = async () => {
-    localStorage.removeItem("accessToken");
+    await logout(undefined).unwrap();
     dispatch(authApi.util.resetApiState());
+    toast.success("Logout successful");
     router.push("/login");
   };
 

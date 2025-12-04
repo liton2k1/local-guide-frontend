@@ -1,7 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 import * as React from "react";
-import { ClipboardList, Home, Users } from "lucide-react";
+import {
+  ClipboardList,
+  Home,
+  Users,
+  CalendarCheck,
+  Heart,
+} from "lucide-react";
 import { TeamSwitcher } from "@/components/team-switcher";
 import {
   Sidebar,
@@ -26,37 +32,37 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         url: "/dashboard/admin/listings",
         icon: ClipboardList,
       },
-      { title: "Bookings", url: "/dashboard/admin/bookings", icon: Users },
       {
-        title: "Users",
-        url: "/dashboard/admin/users",
-        icon: Users,
+        title: "Bookings",
+        url: "/dashboard/admin/bookings",
+        icon: CalendarCheck,
       },
+      { title: "Users", url: "/dashboard/admin/users", icon: Users },
     ],
     GUIDE: [
       { title: "Dashboard", url: "/dashboard/doctor", icon: Home },
       {
         title: "Listings",
-        url: "/dashboard/doctor/listings",
+        url: "/dashboard/guide/listings",
         icon: ClipboardList,
       },
       {
         title: "Pending",
-        url: "/dashboard/doctor/pending",
-        icon: ClipboardList,
+        url: "/dashboard/guide/pending",
+        icon: CalendarCheck,
       },
     ],
     TOURIST: [
       { title: "Dashboard", url: "/dashboard/patient", icon: Home },
       {
-        title: "MY Trips",
-        url: "/dashboard/patient/appointments",
-        icon: ClipboardList,
+        title: "My Trips",
+        url: "/dashboard/tourist/trips",
+        icon: CalendarCheck,
       },
       {
         title: "Wishlist",
-        url: "/dashboard/patient/prescription",
-        icon: ClipboardList,
+        url: "/dashboard/tourist/wishlist",
+        icon: Heart,
       },
     ],
   };

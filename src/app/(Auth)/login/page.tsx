@@ -35,7 +35,7 @@ const Login = () => {
     try {
       const res = await login(data).unwrap();
       if (res.success) {
-        toast.message("Logged in successfully !");
+        toast.success("Logged in successfully !");
         router.push("/");
       }
     } catch (err: any) {

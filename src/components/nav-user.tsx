@@ -14,7 +14,8 @@ import { useRouter } from "next/navigation";
 import { useAppDispatch } from "@/redux/hooks";
 import Image from "next/image";
 import profile from "../../public/images/profile.png";
-import { authApi, useUserLoginMutation } from "@/redux/features/auth/authApi";
+import { authApi } from "@/redux/features/auth/authApi";
+import { toast } from "sonner";
 
 interface UserMenuProps {
   user?: {
@@ -27,17 +28,19 @@ interface UserMenuProps {
 
 export default function UserMenu({ user }: UserMenuProps) {
   const router = useRouter();
-
-  const [logout] = useUserLoginMutation();
   const dispatch = useAppDispatch();
+  const [logout] = authApi.useLogoutMutation();
 
   const handleLogout = async () => {
-    await logout(undefined);
+    await logout(undefined).unwrap();
     dispatch(authApi.util.resetApiState());
+    toast.success("Logout successful");
+    router.push("/login");
   };
 
   const handleDashboard = () => {
     if (!user?.role) return;
+
     switch (user.role) {
       case "ADMIN":
         router.push("/dashboard/admin");
@@ -59,9 +62,7 @@ export default function UserMenu({ user }: UserMenuProps) {
         <Avatar>
           <AvatarImage src={user?.profilePic || "/default-avatar.png"} />
           <AvatarFallback>
-            <AvatarFallback>
-              <Image src={profile} alt="profile" />
-            </AvatarFallback>
+            <Image src={profile} alt="profile" />
           </AvatarFallback>
         </Avatar>
       </DropdownMenuTrigger>
@@ -97,7 +98,7 @@ export default function UserMenu({ user }: UserMenuProps) {
 
             {/* LOGOUT */}
             <DropdownMenuItem
-              className="flex items-center gap-2"
+              className="flex items-center gap-2 cursor-pointer"
               onClick={handleLogout}
             >
               <LogOutIcon size={16} className="opacity-60" />
