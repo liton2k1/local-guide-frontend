@@ -83,7 +83,6 @@ const MyListings = () => {
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto" />
-          <p className="mt-4 text-muted-foreground">Loading tours...</p>
         </div>
       </div>
     );
@@ -224,7 +223,7 @@ const MyListings = () => {
                   <TableCell>
                     <Badge variant="outline">{tour.category}</Badge>
                   </TableCell>
-                  <TableCell>${tour.fee}</TableCell>
+                  <TableCell>{tour.fee} Tk</TableCell>
                   <TableCell>{tour.duration}</TableCell>
                   <TableCell>{tour.maxGroupSize}</TableCell>
                   <TableCell>
@@ -248,9 +247,7 @@ const MyListings = () => {
                           <Eye className="w-4 h-4 mr-2" />
                           View Details
                         </DropdownMenuItem>
-                        <Link
-                          href={`/dashboard/guide/my-listings/${tour._id}`}
-                        >
+                        <Link href={`/dashboard/guide/my-listings/${tour._id}`}>
                           <DropdownMenuItem>
                             <Edit className="w-4 h-4 mr-2" />
                             Edit

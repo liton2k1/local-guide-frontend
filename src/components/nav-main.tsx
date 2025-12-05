@@ -35,8 +35,8 @@ export function NavMain({
                 tooltip={item.title}
                 className={`flex items-center gap-2 ${
                   active
-                    ? "bg-primary text-white hover:bg-primary hover:text-white rounded"
-                    : "hover:text-primary rounded"
+                    ? "bg-primary text-white hover:bg-primary hover:text-white"
+                    : "hover:text-primary"
                 }`}
               >
                 <Link href={item.url}>

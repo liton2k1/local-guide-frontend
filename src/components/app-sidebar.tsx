@@ -49,7 +49,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       },
       {
         title: "Upcoming Bookings",
-        url: "/dashboard/guide/tour",
+        url: "/dashboard/guide/bookings",
         icon: CalendarCheck,
       },
       {
