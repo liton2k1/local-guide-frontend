@@ -13,7 +13,7 @@ const AppNavbar = () => {
   // console.log(user);
 
   return (
-    <header className="bg-sidebar text-sidebar-foreground flex h-16 shrink-0 items-center gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12 border-b border-sidebar-border dark:bg-sidebar-dark dark:border-sidebar-border-dark sticky top-0">
+    <header className="bg-sidebar text-sidebar-foreground flex h-16 shrink-0 items-center gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12 border-b border-sidebar-border dark:bg-sidebar-dark dark:border-sidebar-border-dark sticky top-0 z-50">
       <div className="flex w-full items-center justify-between gap-2 px-4">
         <SidebarTrigger className="-ml-1" />
 
@@ -24,7 +24,7 @@ const AppNavbar = () => {
             <div className="flex items-center gap-2 cursor-pointer">
               <Avatar className="h-8 w-8 rounded-full">
                 <AvatarImage
-                  src={user?.profilePhoto || "/default-avatar.png"}
+                  src={user?.profilePic || "/default-avatar.png"}
                   alt={user?.name || "User Avatar"}
                 />
                 <AvatarFallback>

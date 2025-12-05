@@ -1,7 +1,14 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 import * as React from "react";
-import { ClipboardList, Home, Users, CalendarCheck, Heart } from "lucide-react";
+import {
+  ClipboardList,
+  Home,
+  Users,
+  CalendarCheck,
+  Heart,
+  User2,
+} from "lucide-react";
 import { TeamSwitcher } from "@/components/team-switcher";
 import {
   Sidebar,
@@ -49,6 +56,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         title: "Pending Requests",
         url: "/dashboard/guide/pending",
         icon: CalendarCheck,
+      },
+      {
+        title: "My Profile",
+        url: "/dashboard/guide/profile",
+        icon: User2,
       },
     ],
     TOURIST: [
