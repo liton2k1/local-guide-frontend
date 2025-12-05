@@ -1,13 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 import * as React from "react";
-import {
-  ClipboardList,
-  Home,
-  Users,
-  CalendarCheck,
-  Heart,
-} from "lucide-react";
+import { ClipboardList, Home, Users, CalendarCheck, Heart } from "lucide-react";
 import { TeamSwitcher } from "@/components/team-switcher";
 import {
   Sidebar,
@@ -40,14 +34,19 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       { title: "Users", url: "/dashboard/admin/users", icon: Users },
     ],
     GUIDE: [
-      { title: "Dashboard", url: "/dashboard/doctor", icon: Home },
+      { title: "Dashboard", url: "/dashboard/guide", icon: Home },
       {
-        title: "Listings",
-        url: "/dashboard/guide/tour",
+        title: "My Listings",
+        url: "/dashboard/guide/my-listings",
         icon: ClipboardList,
       },
       {
-        title: "Pending",
+        title: "Upcoming Bookings",
+        url: "/dashboard/guide/tour",
+        icon: CalendarCheck,
+      },
+      {
+        title: "Pending Requests",
         url: "/dashboard/guide/pending",
         icon: CalendarCheck,
       },

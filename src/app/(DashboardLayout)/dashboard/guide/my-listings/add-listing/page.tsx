@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { FieldValues, useForm } from "react-hook-form";
@@ -19,12 +19,15 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 
 import { useCreateTourMutation } from "@/redux/features/tour/tourApi";
+import Image from "next/image";
+import { X } from "lucide-react";
 
-const CreateTourForm = () => {
+const CreateListing = () => {
   const [createTour, { isLoading }] = useCreateTourMutation();
   const router = useRouter();
 
   const [images, setImages] = useState<File[]>([]);
+  const [imagePreviews, setImagePreviews] = useState<string[]>([]);
 
   const form = useForm<FieldValues>({
     defaultValues: {
@@ -44,9 +47,29 @@ const CreateTourForm = () => {
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
-      setImages(Array.from(e.target.files));
+      const filesArray = Array.from(e.target.files);
+      setImages(filesArray);
+
+      // Create preview URLs
+      const previews = filesArray.map((file) => URL.createObjectURL(file));
+      setImagePreviews(previews);
     }
   };
+
+  const removeImage = (index: number) => {
+    // Revoke the URL to free up memory
+    URL.revokeObjectURL(imagePreviews[index]);
+
+    setImages(images.filter((_, i) => i !== index));
+    setImagePreviews(imagePreviews.filter((_, i) => i !== index));
+  };
+
+  // Cleanup preview URLs on unmount
+  useEffect(() => {
+    return () => {
+      imagePreviews.forEach((url) => URL.revokeObjectURL(url));
+    };
+  }, [imagePreviews]);
 
   const onSubmit = async (data: FieldValues) => {
     try {
@@ -72,7 +95,8 @@ const CreateTourForm = () => {
         toast.success("Tour created successfully!");
         form.reset();
         setImages([]);
-        router.push("/dashboard/guide/tour");
+        setImagePreviews([]);
+        router.push("/dashboard/guide/my-listings");
       }
     } catch (error: any) {
       console.error("Error creating tour:", error);
@@ -88,12 +112,14 @@ const CreateTourForm = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center my-10">
-      <div className="md:w-xl w-full border p-5 rounded-md mx-5">
-        <h3 className="text-2xl font-bold text-center mb-6">Create Tour</h3>
-
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+    <div className=" my-10">
+      <h3 className="text-2xl font-bold text-center mb-6">Create Listing</h3>
+      <Form {...form}>
+        <form
+          onSubmit={form.handleSubmit(onSubmit)}
+          className="grid grid-cols-1 gap-5 border p-5 rounded-md"
+        >
+          <div className="grid lg:grid-cols-2 gap-5">
             {/* Title */}
             <FormField
               control={form.control}
@@ -116,28 +142,24 @@ const CreateTourForm = () => {
               )}
             />
 
-            {/* Description */}
+            {/* Category */}
             <FormField
               control={form.control}
-              name="description"
-              rules={{
-                required: "Description is required",
-                minLength: {
-                  value: 5,
-                  message: "Description must be at least 5 characters",
-                },
-              }}
+              name="category"
+              rules={{ required: "Category is required" }}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Description</FormLabel>
+                  <FormLabel>Category</FormLabel>
                   <FormControl>
-                    <Textarea placeholder="Tour description" {...field} />
+                    <Input placeholder="Category" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
+          </div>
 
+          <div className="grid lg:grid-cols-2 gap-5">
             {/* Itinerary */}
             <FormField
               control={form.control}
@@ -146,7 +168,7 @@ const CreateTourForm = () => {
                 <FormItem>
                   <FormLabel>Itinerary</FormLabel>
                   <FormControl>
-                    <Textarea placeholder="Tour itinerary" {...field} />
+                    <Input placeholder="Tour itinerary" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -171,7 +193,9 @@ const CreateTourForm = () => {
                 </FormItem>
               )}
             />
+          </div>
 
+          <div className="grid lg:grid-cols-2 gap-5">
             {/* Duration */}
             <FormField
               control={form.control}
@@ -203,7 +227,9 @@ const CreateTourForm = () => {
                 </FormItem>
               )}
             />
+          </div>
 
+          <div className="grid lg:grid-cols-2 gap-5">
             {/* Max Group Size */}
             <FormField
               control={form.control}
@@ -242,7 +268,9 @@ const CreateTourForm = () => {
                 </FormItem>
               )}
             />
+          </div>
 
+          <div className="grid lg:grid-cols-2 gap-5">
             {/* Language */}
             <FormField
               control={form.control}
@@ -253,22 +281,6 @@ const CreateTourForm = () => {
                   <FormLabel>Language</FormLabel>
                   <FormControl>
                     <Input placeholder="Language" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            {/* Category */}
-            <FormField
-              control={form.control}
-              name="category"
-              rules={{ required: "Category is required" }}
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Category</FormLabel>
-                  <FormControl>
-                    <Input placeholder="Category" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -286,40 +298,64 @@ const CreateTourForm = () => {
                   onChange={handleImageChange}
                 />
               </FormControl>
-              {images.length > 0 && (
-                <p className="text-sm text-muted-foreground">
-                  {images.length} file(s) selected
-                </p>
-              )}
             </FormItem>
+          </div>
 
-            {/* Active */}
-            <FormField
-              control={form.control}
-              name="isActive"
-              render={({ field }) => (
-                <FormItem className="flex items-center gap-2">
-                  <FormControl>
-                    <Input
-                      type="checkbox"
-                      checked={field.value}
-                      onChange={(e) => field.onChange(e.target.checked)}
-                      className="w-4 h-4"
+          {/* Image Previews */}
+          {imagePreviews.length > 0 && (
+            <div>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-2">
+                {imagePreviews.map((preview, index) => (
+                  <div key={index} className="relative group">
+                    <Image
+                      src={preview}
+                      alt={`Preview ${index + 1}`}
+                      width={200}
+                      height={200}
+                      className="w-full h-32 object-cover rounded-md"
                     />
-                  </FormControl>
-                  <FormLabel>Active</FormLabel>
-                </FormItem>
-              )}
-            />
+                    <button
+                      type="button"
+                      onClick={() => removeImage(index)}
+                      className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                    >
+                      <X />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
-            <Button disabled={isLoading} type="submit" className="w-full">
-              {isLoading ? "Creating..." : "Create Tour"}
-            </Button>
-          </form>
-        </Form>
-      </div>
+          {/* Description */}
+          <FormField
+            control={form.control}
+            name="description"
+            rules={{
+              required: "Description is required",
+              minLength: {
+                value: 5,
+                message: "Description must be at least 5 characters",
+              },
+            }}
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Description</FormLabel>
+                <FormControl>
+                  <Textarea placeholder="Tour description" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <Button disabled={isLoading} type="submit" className="w-full">
+            {isLoading ? "Creating..." : "Create Listing"}
+          </Button>
+        </form>
+      </Form>
     </div>
   );
 };
 
-export default CreateTourForm;
+export default CreateListing;

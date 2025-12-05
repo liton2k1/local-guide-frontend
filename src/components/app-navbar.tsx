@@ -13,7 +13,7 @@ const AppNavbar = () => {
   // console.log(user);
 
   return (
-    <header className="bg-sidebar text-sidebar-foreground flex h-16 shrink-0 items-center gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12 border-b border-sidebar-border dark:bg-sidebar-dark dark:border-sidebar-border-dark">
+    <header className="bg-sidebar text-sidebar-foreground flex h-16 shrink-0 items-center gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12 border-b border-sidebar-border dark:bg-sidebar-dark dark:border-sidebar-border-dark sticky top-0">
       <div className="flex w-full items-center justify-between gap-2 px-4">
         <SidebarTrigger className="-ml-1" />
 
