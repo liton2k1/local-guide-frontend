@@ -18,7 +18,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 
-import { useCreateTourMutation } from "@/redux/features/tour/tourApi";
+import { useCreateTourMutation } from "@/redux/features/listing/listingApi";
 import Image from "next/image";
 import { X } from "lucide-react";
 

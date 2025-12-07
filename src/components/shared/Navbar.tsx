@@ -23,7 +23,7 @@ const navigationLinks = [
   { href: "/contact", label: "Contact" },
   { href: "/service", label: "Service" },
   { href: "/price", label: "Price" },
-  { href: "/explore-tour", label: "Explore Tour" },
+  { href: "/tour", label: "Explore Tour" },
 ];
 
 const Navbar = () => {

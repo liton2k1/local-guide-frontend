@@ -23,7 +23,7 @@ import { Button } from "@/components/ui/button";
 import {
   useGetSingleTourQuery,
   useUpdateTourMutation,
-} from "@/redux/features/tour/tourApi";
+} from "@/redux/features/listing/listingApi";
 import Image from "next/image";
 import { X } from "lucide-react";
 

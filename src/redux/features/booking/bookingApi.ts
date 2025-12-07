@@ -1,25 +1,56 @@
+// src/redux/features/booking/bookingApi.ts
 import { baseApi } from "@/redux/api/baseApi";
 
 export const bookingApi = baseApi.injectEndpoints({
-    endpoints: (build) => ({
-        getAllBookings: build.query({
-            query: () => ({
-                url: "/booking",
-                method: "GET",
-            }),
-            providesTags: ["Booking"],
-        }),
-
-        updateBookingStatus: build.mutation({
-            query: ({ bookingId, status }) => ({
-                url: `/booking/${bookingId}/status`,
-                method: "PATCH",
-                body: { status },
-            }),
-            invalidatesTags: ["Booking"],
-        }),
-
+  endpoints: (build) => ({
+    getAllBookings: build.query({
+      query: () => ({
+        url: "/booking",
+        method: "GET",
+      }),
+      providesTags: ["Booking"],
     }),
+
+    getSingleBooking: build.query({
+      query: (id: string) => ({
+        url: `/booking/${id}`,
+        method: "GET",
+      }),
+      providesTags: (_result, _error, id) => [{ type: "Booking", id }],
+    }),
+
+    createBooking: build.mutation({
+      query: (data) => ({
+        url: "/booking",
+        method: "POST",
+        body: data,
+      }),
+      invalidatesTags: ["Booking", "Listing"],
+    }),
+
+    updateBookingStatus: build.mutation({
+      query: ({ bookingId, status }: { bookingId: string; status: string }) => ({
+        url: `/booking/${bookingId}/status`,
+        method: "PATCH",
+        body: { status },
+      }),
+      invalidatesTags: ["Booking"],
+    }),
+
+    cancelBooking: build.mutation({
+      query: (bookingId: string) => ({
+        url: `/booking/${bookingId}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["Booking"],
+    }),
+  }),
 });
 
-export const { useGetAllBookingsQuery, useUpdateBookingStatusMutation } = bookingApi;
+export const {
+  useGetAllBookingsQuery,
+  useGetSingleBookingQuery,
+  useCreateBookingMutation,
+  useUpdateBookingStatusMutation,
+  useCancelBookingMutation,
+} = bookingApi;

@@ -28,7 +28,7 @@ import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { MoreHorizontal, Edit, Trash2, Eye, CirclePlus } from "lucide-react";
 import Image from "next/image";
-import { useGetAllToursQuery } from "@/redux/features/tour/tourApi";
+import { useGetAllToursQuery } from "@/redux/features/listing/listingApi";
 
 interface Guide {
   _id: string;

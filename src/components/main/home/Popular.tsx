@@ -29,38 +29,36 @@ const Popular = () => {
     },
   ];
   return (
-    <section className="py-16 px-4 sm:px-6 lg:px-8 bg-muted/30">
-      <div className="container mx-auto">
-        <h2 className="text-3xl font-bold mb-8 text-center">
-          Popular Destinations
-        </h2>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {popularDestinations.map((dest, idx) => (
-            <Card
-              key={idx}
-              className="overflow-hidden group cursor-pointer shadow-none p-0"
-            >
-              <div className="relative h-64 overflow-hidden">
-                <Image
-                  src={dest.image}
-                  alt={dest.name}
-                  width={600}
-                  height={400}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
-                <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-                  <h3 className="text-xl font-bold mb-1">{dest.name}</h3>
-                  <p className="text-sm opacity-90">
-                    {dest.tours} tours available
-                  </p>
-                </div>
+    <div className="container mx-auto px-5 mt-20">
+      <h2 className="text-3xl font-bold mb-8 text-center">
+        Popular Destinations
+      </h2>
+      <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {popularDestinations.map((dest, idx) => (
+          <Card
+            key={idx}
+            className="overflow-hidden group cursor-pointer shadow-none p-0"
+          >
+            <div className="relative h-64 overflow-hidden">
+              <Image
+                src={dest.image}
+                alt={dest.name}
+                width={600}
+                height={400}
+                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+              />
+              <div className="absolute inset-0 bg-linear-to-t from-black/70 to-transparent"></div>
+              <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
+                <h3 className="text-xl font-bold mb-1">{dest.name}</h3>
+                <p className="text-sm opacity-90">
+                  {dest.tours} tours available
+                </p>
               </div>
-            </Card>
-          ))}
-        </div>
+            </div>
+          </Card>
+        ))}
       </div>
-    </section>
+    </div>
   );
 };
 

@@ -1,10 +1,9 @@
 import { Button } from "@/components/ui/button";
-import React from "react";
 
 const CTA = () => {
   return (
-    <section className="py-20 px-4 sm:px-6 lg:px-8 bg-primary text-primary-foreground">
-      <div className="container mx-auto max-w-4xl text-center">
+    <section className="container mx-auto px-5 my-20">
+      <div className="bg-primary p-10 rounded-lg text-white text-center">
         <h2 className="text-4xl font-bold mb-6">
           Ready to Start Your Adventure?
         </h2>
