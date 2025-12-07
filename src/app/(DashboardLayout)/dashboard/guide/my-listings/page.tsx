@@ -3,6 +3,7 @@
 
 import { useState, useMemo } from "react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -26,9 +27,17 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
-import { MoreHorizontal, Edit, Trash2, Eye, CirclePlus } from "lucide-react";
+import {
+  MoreHorizontal,
+  Edit,
+  Trash2,
+  Eye,
+  CirclePlus,
+  Search,
+  X,
+} from "lucide-react";
 import Image from "next/image";
-import { useGetAllToursQuery } from "@/redux/features/listing/listingApi";
+import { useGetAllListingQuery } from "@/redux/features/listing/listingApi";
 
 interface Guide {
   _id: string;
@@ -53,16 +62,24 @@ interface Tour {
 }
 
 const MyListings = () => {
+  const [searchTerm, setSearchTerm] = useState("");
   const [filters, setFilters] = useState({
     category: "",
     city: "",
+    language: "",
+    minFee: "",
+    maxFee: "",
     page: 1,
     limit: 10,
   });
 
-  const { data, isLoading, isError } = useGetAllToursQuery({
-    category: filters.category,
-    city: filters.city,
+  const { data, isLoading, isError } = useGetAllListingQuery({
+    searchTerm: searchTerm || undefined,
+    category: filters.category || undefined,
+    city: filters.city || undefined,
+    language: filters.language || undefined,
+    minFee: filters.minFee || undefined,
+    maxFee: filters.maxFee || undefined,
     page: filters.page,
     limit: filters.limit,
   });
@@ -77,6 +94,36 @@ const MyListings = () => {
     () => Array.from(new Set(tours.map((t) => t.city))).filter((c) => c),
     [tours]
   );
+  const uniqueLanguages = useMemo(
+    () => Array.from(new Set(tours.map((t) => t.language))).filter((l) => l),
+    [tours]
+  );
+
+  const handleSearch = (value: string) => {
+    setSearchTerm(value);
+    setFilters({ ...filters, page: 1 });
+  };
+
+  const clearFilters = () => {
+    setSearchTerm("");
+    setFilters({
+      category: "",
+      city: "",
+      language: "",
+      minFee: "",
+      maxFee: "",
+      page: 1,
+      limit: 10,
+    });
+  };
+
+  const hasActiveFilters =
+    searchTerm ||
+    filters.category ||
+    filters.city ||
+    filters.language ||
+    filters.minFee ||
+    filters.maxFee;
 
   if (isLoading) {
     return (
@@ -109,8 +156,29 @@ const MyListings = () => {
         <p className="text-muted-foreground mt-1">Manage your tour listings</p>
       </div>
 
+      {/* SEARCH BAR */}
+      <div className="mb-5">
+        <div className="relative">
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5" />
+          <Input
+            placeholder="Search by city, language, or category..."
+            value={searchTerm}
+            onChange={(e) => handleSearch(e.target.value)}
+            className="pl-10 pr-10"
+          />
+          {searchTerm && (
+            <button
+              onClick={() => handleSearch("")}
+              className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-foreground"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
+        </div>
+      </div>
+
       {/* FILTERS */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
         {/* Category Filter */}
         <Select
           onValueChange={(value) =>
@@ -126,7 +194,7 @@ const MyListings = () => {
             <SelectValue placeholder="Category" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">Select Category</SelectItem>
+            <SelectItem value="all">All Categories</SelectItem>
             {uniqueCategories.map((cat) => (
               <SelectItem key={cat} value={cat}>
                 {cat}
@@ -150,7 +218,7 @@ const MyListings = () => {
             <SelectValue placeholder="City" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">Select City</SelectItem>
+            <SelectItem value="all">All Cities</SelectItem>
             {uniqueCities.map((ct) => (
               <SelectItem key={ct} value={ct}>
                 {ct}
@@ -159,12 +227,71 @@ const MyListings = () => {
           </SelectContent>
         </Select>
 
+        {/* Language Filter */}
+        <Select
+          onValueChange={(value) =>
+            setFilters({
+              ...filters,
+              language: value === "all" ? "" : value,
+              page: 1,
+            })
+          }
+          value={filters.language || "all"}
+        >
+          <SelectTrigger className="w-full">
+            <SelectValue placeholder="Language" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All Languages</SelectItem>
+            {uniqueLanguages.map((lang) => (
+              <SelectItem key={lang} value={lang}>
+                {lang}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+
+        {/* Add Listing Button */}
         <Link href="/dashboard/guide/my-listings/add-listing">
           <Button className="w-full">
-            <CirclePlus /> Add Listing
+            <CirclePlus className="w-4 h-4 mr-2" />
+            Add Listing
           </Button>
         </Link>
       </div>
+
+      {/* PRICE RANGE FILTER */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+        <Input
+          type="number"
+          placeholder="Min Fee (Tk)"
+          value={filters.minFee}
+          onChange={(e) =>
+            setFilters({ ...filters, minFee: e.target.value, page: 1 })
+          }
+        />
+        <Input
+          type="number"
+          placeholder="Max Fee (Tk)"
+          value={filters.maxFee}
+          onChange={(e) =>
+            setFilters({ ...filters, maxFee: e.target.value, page: 1 })
+          }
+        />
+        {hasActiveFilters && (
+          <Button variant="outline" onClick={clearFilters}>
+            <X className="w-4 h-4 mr-2" />
+            Clear Filters
+          </Button>
+        )}
+      </div>
+
+      {/* RESULTS INFO */}
+      {data?.meta && (
+        <div className="mb-4 text-sm text-muted-foreground">
+          Showing {tours.length} of {data.meta.total} Listings
+        </div>
+      )}
 
       {/* TABLE */}
       <div className="border rounded-lg">
@@ -174,6 +301,7 @@ const MyListings = () => {
               <TableHead>Title</TableHead>
               <TableHead>City</TableHead>
               <TableHead>Category</TableHead>
+              <TableHead>Language</TableHead>
               <TableHead>Fee</TableHead>
               <TableHead>Duration</TableHead>
               <TableHead>Max Group</TableHead>
@@ -184,13 +312,26 @@ const MyListings = () => {
           <TableBody>
             {tours.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={8} className="text-center py-8">
-                  <p className="text-muted-foreground">No tours found</p>
-                  <Link href="/dashboard/guide/tour/add-tour">
-                    <Button variant="link" className="mt-2">
-                      Create your first tour
-                    </Button>
-                  </Link>
+                <TableCell colSpan={9} className="text-center py-8">
+                  {hasActiveFilters ? (
+                    <>
+                      <p className="text-muted-foreground mb-2">
+                        No tours found matching your filters
+                      </p>
+                      <Button variant="link" onClick={clearFilters}>
+                        Clear all filters
+                      </Button>
+                    </>
+                  ) : (
+                    <>
+                      <p className="text-muted-foreground">No tours found</p>
+                      <Link href="/dashboard/guide/my-listings/add-listing">
+                        <Button variant="link" className="mt-2">
+                          Create your first tour
+                        </Button>
+                      </Link>
+                    </>
+                  )}
                 </TableCell>
               </TableRow>
             ) : (
@@ -213,9 +354,6 @@ const MyListings = () => {
                       )}
                       <div>
                         <p className="font-medium">{tour.title}</p>
-                        {/* <p className="text-sm text-muted-foreground line-clamp-1">
-                          {tour.description}
-                        </p> */}
                       </div>
                     </div>
                   </TableCell>
@@ -223,6 +361,7 @@ const MyListings = () => {
                   <TableCell>
                     <Badge variant="outline">{tour.category}</Badge>
                   </TableCell>
+                  <TableCell>{tour.language}</TableCell>
                   <TableCell>{tour.fee} Tk</TableCell>
                   <TableCell>{tour.duration}</TableCell>
                   <TableCell>{tour.maxGroupSize}</TableCell>
@@ -268,25 +407,29 @@ const MyListings = () => {
       </div>
 
       {/* PAGINATION */}
-      <div className="flex justify-end items-center gap-4 mt-4">
-        <Button
-          disabled={filters.page === 1}
-          onClick={() => setFilters({ ...filters, page: filters.page - 1 })}
-        >
-          Previous
-        </Button>
-
-        <span className="text-sm">
-          Page {filters.page} of {data?.meta?.totalPage || 1}
-        </span>
-
-        <Button
-          disabled={filters.page === (data?.meta?.totalPage || 1)}
-          onClick={() => setFilters({ ...filters, page: filters.page + 1 })}
-        >
-          Next
-        </Button>
-      </div>
+      {data?.meta && data.meta.totalPage > 1 && (
+        <div className="flex justify-between items-center mt-4">
+          <div className="text-sm text-muted-foreground">
+            Page {filters.page} of {data.meta.totalPage}
+          </div>
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              disabled={filters.page === 1}
+              onClick={() => setFilters({ ...filters, page: filters.page - 1 })}
+            >
+              Previous
+            </Button>
+            <Button
+              variant="outline"
+              disabled={filters.page === data.meta.totalPage}
+              onClick={() => setFilters({ ...filters, page: filters.page + 1 })}
+            >
+              Next
+            </Button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

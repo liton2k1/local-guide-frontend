@@ -43,8 +43,9 @@ import {
   FileText,
   Mail,
   Shield,
-  CircleDollarSign,
+  Banknote,
 } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 
 const Profile = () => {
   const { data: profileData, isLoading } = useGetMeQuery(undefined);
@@ -379,8 +380,33 @@ const Profile = () => {
             </CardTitle>
             <CardDescription>Areas of expertise</CardDescription>
           </CardHeader>
+
           <CardContent>
-            <p className="text-base">{user.expertise || "Not provided"}</p>
+            {user.expertise ? (
+              <div className="flex flex-wrap gap-2">
+                {user.expertise ? (
+                  <div className="flex flex-wrap gap-2">
+                    {user.expertise
+                      .split(",")
+                      .map((pref: string, index: number) => (
+                        <Badge
+                          key={index}
+                          variant="secondary"
+                          className="text-sm"
+                        >
+                          {pref.trim()}
+                        </Badge>
+                      ))}
+                  </div>
+                ) : (
+                  <p className="text-base text-muted-foreground">
+                    Not provided
+                  </p>
+                )}
+              </div>
+            ) : (
+              <p className="text-base">Not provided</p>
+            )}
           </CardContent>
         </Card>
 
@@ -388,7 +414,7 @@ const Profile = () => {
         <Card className="shadow-none">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <CircleDollarSign className="h-5 w-5 text-primary" />
+              <Banknote className="h-5 w-5 text-primary" />
               Daily Rate
             </CardTitle>
             <CardDescription>Service pricing</CardDescription>
@@ -398,7 +424,7 @@ const Profile = () => {
               {user.dailyRate ? `${user.dailyRate} Tk` : "Not set"}
             </p>
             {user.dailyRate && (
-              <p className="text-sm text-muted-foreground mt-1">per day</p>
+              <p className="text-sm text-muted-foreground mt-1">Per day</p>
             )}
           </CardContent>
         </Card>

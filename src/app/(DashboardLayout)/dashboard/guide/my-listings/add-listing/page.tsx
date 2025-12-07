@@ -17,13 +17,12 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-
-import { useCreateTourMutation } from "@/redux/features/listing/listingApi";
 import Image from "next/image";
 import { X } from "lucide-react";
+import { useCreateListingMutation } from "@/redux/features/listing/listingApi";
 
 const CreateListing = () => {
-  const [createTour, { isLoading }] = useCreateTourMutation();
+  const [createTour, { isLoading }] = useCreateListingMutation();
   const router = useRouter();
 
   const [images, setImages] = useState<File[]>([]);

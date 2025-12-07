@@ -5,7 +5,7 @@ export const bookingApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
     getAllBookings: build.query({
       query: () => ({
-        url: "/booking",
+        url: "/booking/get-all",
         method: "GET",
       }),
       providesTags: ["Booking"],
@@ -29,7 +29,7 @@ export const bookingApi = baseApi.injectEndpoints({
 
     createBooking: build.mutation({
       query: (data) => ({
-        url: "/booking",
+        url: "/booking/create",
         method: "POST",
         body: data,
       }),

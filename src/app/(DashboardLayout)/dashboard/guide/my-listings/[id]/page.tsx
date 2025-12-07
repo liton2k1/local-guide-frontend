@@ -19,20 +19,19 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-
-import {
-  useGetSingleTourQuery,
-  useUpdateTourMutation,
-} from "@/redux/features/listing/listingApi";
 import Image from "next/image";
 import { X } from "lucide-react";
+import {
+  useGetSingleListingQuery,
+  useUpdateListingMutation,
+} from "@/redux/features/listing/listingApi";
 
 const UpdateListing = () => {
   const router = useRouter();
   const { id }: any = useParams();
 
-  const { data, isLoading: loadingTour } = useGetSingleTourQuery(id);
-  const [updateTour, { isLoading }] = useUpdateTourMutation();
+  const { data, isLoading: loading } = useGetSingleListingQuery(id);
+  const [updateTour, { isLoading }] = useUpdateListingMutation();
 
   const [images, setImages] = useState<File[]>([]);
   const [existingImages, setExistingImages] = useState<string[]>([]);
@@ -120,21 +119,26 @@ const UpdateListing = () => {
         }
       });
 
-      // Append existing images that weren't removed
-      if (existingImages.length > 0) {
-        formData.append("existingImages", JSON.stringify(existingImages));
-      }
+      // FIXED: Always append existing images, even if empty
+      // This tells backend exactly which images to keep
+      formData.append("existingImages", JSON.stringify(existingImages));
 
-      // Append new images
-      images.forEach((file) => {
-        formData.append("files", file);
-      });
+      // Append new images only if there are any
+      if (images.length > 0) {
+        images.forEach((file) => {
+          formData.append("files", file);
+        });
+      }
 
       const res = await updateTour({ id, data: formData }).unwrap();
 
       if (res?.success) {
         toast.success("Tour updated successfully!");
+
+        // FIXED: Refetch the data or navigate to refresh the page
+        // This ensures the updated data is loaded
         router.push("/dashboard/guide/my-listings");
+        router.refresh(); // Force a refresh to reload the data
       }
     } catch (err: any) {
       console.error(err);
@@ -142,7 +146,15 @@ const UpdateListing = () => {
     }
   };
 
-  if (loadingTour) return <p className="text-center">Loading tour...</p>;
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px]">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto" />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="my-10">
@@ -323,7 +335,7 @@ const UpdateListing = () => {
                       onClick={() => removeExistingImage(index)}
                       className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity"
                     >
-                      <X />
+                      <X className="w-4 h-4" />
                     </button>
                   </div>
                 ))}
@@ -349,7 +361,7 @@ const UpdateListing = () => {
                       onClick={() => removeNewImage(index)}
                       className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity"
                     >
-                      <X />
+                      <X className="w-4 h-4" />
                     </button>
                   </div>
                 ))}

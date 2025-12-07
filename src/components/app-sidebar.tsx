@@ -40,6 +40,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         icon: CalendarCheck,
       },
       { title: "Users", url: "/dashboard/admin/users", icon: Users },
+      {
+        title: "Change Password",
+        url: "/dashboard/change-password",
+        icon: Lock,
+      },
     ],
     GUIDE: [
       { title: "Dashboard", url: "/dashboard/guide", icon: Home },
@@ -62,6 +67,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         title: "My Profile",
         url: "/dashboard/guide/profile",
         icon: User2,
+      },
+      {
+        title: "Change Password",
+        url: "/dashboard/change-password",
+        icon: Lock,
       },
     ],
     TOURIST: [

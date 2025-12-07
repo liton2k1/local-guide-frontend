@@ -34,7 +34,9 @@ const bookingColor: Record<BookingStatus, string> = {
 };
 
 const BookingsPage = () => {
-  const { data, isLoading, isError } = useGetAllBookingsQuery({});
+  const { data, isLoading, isError } = useGetAllBookingsQuery(undefined);
+
+  console.log("Booking ===>", data);
 
   if (isLoading) {
     return (
@@ -50,7 +52,7 @@ const BookingsPage = () => {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
-          <p className="text-destructive">Failed to load bookings</p>
+          <p className="text-destructive">Failed to load data !</p>
           <Button className="mt-4" onClick={() => window.location.reload()}>
             Retry
           </Button>
@@ -59,20 +61,20 @@ const BookingsPage = () => {
     );
   }
 
-  // 🔥 Filter only confirmed bookings
+  // Filter only confirmed bookings
   const bookings = (data?.data || []).filter(
     (booking: any) => booking.status === "CONFIRMED"
   );
 
   return (
     <div className="p-6">
-      <h1 className="text-2xl font-bold mb-4">Confirmed Bookings</h1>
+      <h1 className="text-2xl font-bold mb-4">Upcoming Bookings</h1>
 
       <div className="border rounded-lg">
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Tour</TableHead>
+              <TableHead>Listing</TableHead>
               <TableHead>Tourist</TableHead>
               <TableHead>Date</TableHead>
               <TableHead>Time</TableHead>
@@ -97,10 +99,19 @@ const BookingsPage = () => {
 
               return (
                 <TableRow key={booking._id}>
-                  <TableCell>{booking.tour?.title || "N/A"}</TableCell>
+                  <TableCell>{booking.listing?.title || "N/A"}</TableCell>
                   <TableCell>{booking.tourist?.name || "N/A"}</TableCell>
                   <TableCell>{booking.date}</TableCell>
-                  <TableCell>{booking.time}</TableCell>
+                  <TableCell>
+                    {booking.time
+                      ? new Date(
+                          `1970-01-01T${booking.time}Z`
+                        ).toLocaleTimeString([], {
+                          hour: "2-digit",
+                          minute: "2-digit",
+                        })
+                      : "-"}
+                  </TableCell>
 
                   {/* Booking Status Badge */}
                   <TableCell>

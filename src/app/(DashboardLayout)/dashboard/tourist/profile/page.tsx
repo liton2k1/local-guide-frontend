@@ -127,7 +127,7 @@ const Profile = () => {
     );
   }
 
-  const user = profileData.data;
+  const user = profileData?.data;
 
   return (
     <div className="max-w-6xl mx-auto p-6 space-y-6">
@@ -148,7 +148,7 @@ const Profile = () => {
                 />
               ) : (
                 <div className="flex items-center justify-center w-full h-full text-4xl font-bold text-muted-foreground bg-linear-to-br from-primary/20 to-primary/5">
-                  {user.name?.charAt(0)}
+                  {user?.name?.charAt(0)}
                 </div>
               )}
               <input
@@ -161,27 +161,27 @@ const Profile = () => {
             </div>
 
             <div className="flex-1 text-center md:text-left">
-              <h1 className="text-3xl font-bold">{user.name}</h1>
+              <h1 className="text-3xl font-bold">{user?.name}</h1>
               <div className="flex items-center justify-center md:justify-start gap-2 text-muted-foreground mt-2">
                 <Mail className="h-4 w-4" />
-                <p>{user.email}</p>
+                <p>{user?.email}</p>
               </div>
               <div className="flex items-center justify-center md:justify-start gap-4 mt-3">
                 <div className="flex items-center gap-2">
                   <Shield className="h-4 w-4 text-primary" />
                   <span className="text-sm font-medium px-2 py-1 bg-primary/10 text-primary rounded-full">
-                    {user.role}
+                    {user?.role}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span
                     className={`text-sm font-medium px-2 py-1 rounded-full ${
-                      user.isActive === "ACTIVE"
+                      user?.isActive === "ACTIVE"
                         ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400"
                         : "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400"
                     }`}
                   >
-                    {user.isActive}
+                    {user?.isActive}
                   </span>
                 </div>
               </div>
@@ -319,11 +319,11 @@ const Profile = () => {
           <CardContent className="space-y-3">
             <div>
               <p className="text-sm font-medium text-muted-foreground">Phone</p>
-              <p className="text-base">{user.phone || "Not provided"}</p>
+              <p className="text-base">{user?.phone || "Not provided"}</p>
             </div>
             <div>
               <p className="text-sm font-medium text-muted-foreground">Email</p>
-              <p className="text-base break-all">{user.email}</p>
+              <p className="text-base break-all">{user?.email}</p>
             </div>
           </CardContent>
         </Card>
@@ -338,7 +338,7 @@ const Profile = () => {
             <CardDescription>Current address</CardDescription>
           </CardHeader>
           <CardContent>
-            <p className="text-base">{user.address || "Not provided"}</p>
+            <p className="text-base">{user?.address || "Not provided"}</p>
           </CardContent>
         </Card>
 
@@ -352,7 +352,7 @@ const Profile = () => {
             <CardDescription>Spoken languages</CardDescription>
           </CardHeader>
           <CardContent>
-            <p className="text-base">{user.languages || "Not provided"}</p>
+            <p className="text-base">{user?.languages || "Not provided"}</p>
           </CardContent>
         </Card>
 
@@ -366,9 +366,9 @@ const Profile = () => {
             <CardDescription>Travel preferences</CardDescription>
           </CardHeader>
           <CardContent>
-            {user.travelPreferences ? (
+            {user?.travelPreferences ? (
               <div className="flex flex-wrap gap-2">
-                {user.travelPreferences
+                {user?.travelPreferences
                   .split(",")
                   .map((pref: string, index: number) => (
                     <Badge key={index} variant="secondary" className="text-sm">
@@ -393,7 +393,7 @@ const Profile = () => {
           </CardHeader>
           <CardContent>
             <p className="text-base leading-relaxed">
-              {user.bio || "No bio provided yet."}
+              {user?.bio || "No bio provided yet."}
             </p>
           </CardContent>
         </Card>

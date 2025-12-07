@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { CheckCircle, Loader2, Download } from "lucide-react";
+import { CheckCircle, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { Separator } from "@/components/ui/separator";
 
@@ -122,19 +122,19 @@ const Success = () => {
 
               {/* Action Buttons */}
               <div className="space-y-3">
-                <Link href="/bookings">
+                <Link href="/dashboard/tourist/my-trips">
                   <Button className="w-full h-12 text-base">
                     View My Bookings
                   </Button>
                 </Link>
-                <Button
+                {/* <Button
                   variant="ghost"
                   className="w-full h-12 text-base"
                   onClick={() => window.print()}
                 >
                   <Download className="w-4 h-4 mr-2" />
                   Download Receipt
-                </Button>
+                </Button> */}
               </div>
             </CardContent>
           </Card>
