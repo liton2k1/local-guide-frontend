@@ -35,7 +35,6 @@ const Page = () => {
   const searchParams = useSearchParams();
   const router = useRouter();
 
-  // Get initial search from URL
   const initialSearch = searchParams.get("search") || "";
 
   const [searchQuery, setSearchQuery] = useState(initialSearch);
@@ -44,7 +43,6 @@ const Page = () => {
   const [sortBy, setSortBy] = useState("");
   const [showFilters, setShowFilters] = useState(false);
 
-  // Build query params
   const queryParams: Record<string, any> = {};
   if (searchQuery) queryParams.searchTerm = searchQuery;
   if (category && category !== "all") queryParams.category = category;
@@ -52,9 +50,12 @@ const Page = () => {
   if (sortBy) queryParams.sort = sortBy;
 
   const { data, isLoading, isError } = useGetAllListingQuery(queryParams);
-  const listings = data?.data || [];
 
-  // Extract unique categories and cities from all listings
+  // FILTER ADDED → Only "ACTIVE" tours visible
+  const listings = (data?.data || []).filter(
+    (listing: any) => listing.isActive === "ACTIVE"
+  );
+
   const { data: allData } = useGetAllListingQuery({});
   const allListings = allData?.data || [];
 
@@ -72,7 +73,6 @@ const Page = () => {
     return [...new Set(cities)].sort() as string[];
   }, [allListings]);
 
-  // Update search input when URL changes
   useEffect(() => {
     const urlSearch = searchParams.get("search");
     if (urlSearch) {
@@ -162,7 +162,6 @@ const Page = () => {
               {/* Filters */}
               {showFilters && (
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t">
-                  {/* Category Filter */}
                   <Select value={category} onValueChange={setCategory}>
                     <SelectTrigger className="w-full">
                       <SelectValue placeholder="Select Category" />
@@ -177,7 +176,6 @@ const Page = () => {
                     </SelectContent>
                   </Select>
 
-                  {/* City Filter */}
                   <Select value={city} onValueChange={setCity}>
                     <SelectTrigger className="w-full">
                       <SelectValue placeholder="Select City" />
@@ -192,7 +190,6 @@ const Page = () => {
                     </SelectContent>
                   </Select>
 
-                  {/* Sort Filter */}
                   <Select value={sortBy} onValueChange={setSortBy}>
                     <SelectTrigger className="w-full">
                       <SelectValue placeholder="Sort By" />
@@ -213,6 +210,7 @@ const Page = () => {
                   <span className="text-sm text-muted-foreground">
                     Active filters:
                   </span>
+
                   {searchQuery && (
                     <Badge variant="secondary" className="gap-1">
                       Search: {searchQuery}
@@ -222,6 +220,7 @@ const Page = () => {
                       />
                     </Badge>
                   )}
+
                   {category && category !== "all" && (
                     <Badge variant="secondary" className="gap-1">
                       Category: {category}
@@ -231,6 +230,7 @@ const Page = () => {
                       />
                     </Badge>
                   )}
+
                   {city && city !== "all" && (
                     <Badge variant="secondary" className="gap-1">
                       City: {city}
@@ -240,6 +240,7 @@ const Page = () => {
                       />
                     </Badge>
                   )}
+
                   {sortBy && (
                     <Badge variant="secondary" className="gap-1">
                       Sort: {sortBy.replace("-", "").replace(/([A-Z])/g, " $1")}
@@ -249,6 +250,7 @@ const Page = () => {
                       />
                     </Badge>
                   )}
+
                   <Button
                     variant="ghost"
                     size="sm"
@@ -263,7 +265,6 @@ const Page = () => {
           </CardContent>
         </Card>
 
-        {/* Header */}
         <div className="mb-10">
           <h1 className="text-4xl font-bold mb-3">
             <span className="bg-linear-to-r from-foreground via-foreground/80 to-foreground/60 bg-clip-text text-transparent">
@@ -277,7 +278,6 @@ const Page = () => {
           </p>
         </div>
 
-        {/* Tour Grid */}
         {listings.length === 0 ? (
           <Card>
             <CardContent className="p-12 text-center">
@@ -309,7 +309,6 @@ const Page = () => {
                   key={listing._id}
                   className="group overflow-hidden transition-all duration-300 p-0 shadow-none"
                 >
-                  {/* Image */}
                   <div className="relative h-64 overflow-hidden bg-muted">
                     {listing.images && listing.images.length > 0 ? (
                       <Image
@@ -325,7 +324,6 @@ const Page = () => {
                       </div>
                     )}
 
-                    {/* Status Badge */}
                     <div className="absolute top-4 left-4">
                       <Badge
                         variant={
@@ -339,7 +337,6 @@ const Page = () => {
                       </Badge>
                     </div>
 
-                    {/* Category Badge */}
                     <div className="absolute top-4 right-4">
                       <Badge className="bg-primary/90 backdrop-blur-sm">
                         <Award className="w-3 h-3 mr-1" />
@@ -349,30 +346,30 @@ const Page = () => {
                   </div>
 
                   <CardContent className="p-5">
-                    {/* Title */}
                     <h3 className="text-xl font-bold mb-2 line-clamp-1 group-hover:text-primary transition-colors">
                       {listing.title}
                     </h3>
 
-                    {/* Description */}
                     <p className="text-sm text-muted-foreground mb-4 line-clamp-2">
                       {listing.description}
                     </p>
 
-                    {/* Details Grid */}
                     <div className="grid grid-cols-2 gap-3 mb-4 text-sm">
                       <div className="flex items-center gap-2 text-muted-foreground">
                         <MapPin className="w-4 h-4 text-primary" />
                         <span className="truncate">{listing.city}</span>
                       </div>
+
                       <div className="flex items-center gap-2 text-muted-foreground">
                         <Clock className="w-4 h-4 text-primary" />
                         <span className="truncate">{listing.duration}</span>
                       </div>
+
                       <div className="flex items-center gap-2 text-muted-foreground">
                         <Globe className="w-4 h-4 text-primary" />
                         <span className="truncate">{listing.language}</span>
                       </div>
+
                       <div className="flex items-center gap-2 text-muted-foreground">
                         <Users className="w-4 h-4 text-primary" />
                         <span className="truncate">
@@ -381,7 +378,6 @@ const Page = () => {
                       </div>
                     </div>
 
-                    {/* Rating & Reviews */}
                     <div className="flex items-center gap-3 mb-4 pb-4 border-b">
                       <div className="flex items-center gap-1">
                         <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
@@ -389,19 +385,20 @@ const Page = () => {
                           {averageRating}
                         </span>
                       </div>
+
                       <div className="flex items-center gap-1 text-muted-foreground text-sm">
                         <MessageSquare className="w-4 h-4" />
                         <span>{listing.reviews?.length || 0} reviews</span>
                       </div>
                     </div>
 
-                    {/* Price & Button */}
                     <div className="flex items-center justify-between">
                       <div>
                         <div className="flex items-center gap-1 text-2xl font-bold text-primary">
                           {listing.fee} Tk
                         </div>
                       </div>
+
                       <Link href={`/tour/${listing._id}`}>
                         <Button className="bg-primary hover:bg-primary/90">
                           View Details

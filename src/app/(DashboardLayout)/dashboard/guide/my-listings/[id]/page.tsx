@@ -21,6 +21,15 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { X } from "lucide-react";
+
+import {
+  Select,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectItem,
+} from "@/components/ui/select";
+
 import {
   useGetSingleListingQuery,
   useUpdateListingMutation,
@@ -29,7 +38,6 @@ import {
 const UpdateListing = () => {
   const router = useRouter();
   const { id }: any = useParams();
-
   const { data, isLoading: loading } = useGetSingleListingQuery(id);
   const [updateTour, { isLoading }] = useUpdateListingMutation();
 
@@ -49,11 +57,10 @@ const UpdateListing = () => {
       city: "",
       language: "",
       category: "",
-      isActive: true,
+      isActive: "",
     },
   });
 
-  // Prefill form when data arrives
   useEffect(() => {
     if (data?.data) {
       form.reset({
@@ -70,8 +77,7 @@ const UpdateListing = () => {
         isActive: data.data.isActive,
       });
 
-      // Set existing images if available
-      if (data.data.images && Array.isArray(data.data.images)) {
+      if (Array.isArray(data.data.images)) {
         setExistingImages(data.data.images);
       }
     }
@@ -82,7 +88,6 @@ const UpdateListing = () => {
       const filesArray = Array.from(e.target.files);
       setImages(filesArray);
 
-      // Create preview URLs for new images
       const previews = filesArray.map((file) => URL.createObjectURL(file));
       setNewImagePreviews(previews);
     }
@@ -93,14 +98,11 @@ const UpdateListing = () => {
   };
 
   const removeNewImage = (index: number) => {
-    // Revoke the URL to free up memory
     URL.revokeObjectURL(newImagePreviews[index]);
-
     setImages(images.filter((_, i) => i !== index));
     setNewImagePreviews(newImagePreviews.filter((_, i) => i !== index));
   };
 
-  // Cleanup preview URLs on unmount
   useEffect(() => {
     return () => {
       newImagePreviews.forEach((url) => URL.revokeObjectURL(url));
@@ -112,18 +114,11 @@ const UpdateListing = () => {
       const formData = new FormData();
 
       Object.keys(values).forEach((key) => {
-        if (key === "isActive") {
-          formData.append(key, values[key] ? "true" : "false");
-        } else {
-          formData.append(key, values[key]);
-        }
+        formData.append(key, values[key]);
       });
 
-      // FIXED: Always append existing images, even if empty
-      // This tells backend exactly which images to keep
       formData.append("existingImages", JSON.stringify(existingImages));
 
-      // Append new images only if there are any
       if (images.length > 0) {
         images.forEach((file) => {
           formData.append("files", file);
@@ -133,12 +128,9 @@ const UpdateListing = () => {
       const res = await updateTour({ id, data: formData }).unwrap();
 
       if (res?.success) {
-        toast.success("Tour updated successfully!");
-
-        // FIXED: Refetch the data or navigate to refresh the page
-        // This ensures the updated data is loaded
+        toast.success("Listing updated successfully!");
         router.push("/dashboard/guide/my-listings");
-        router.refresh(); // Force a refresh to reload the data
+        router.refresh();
       }
     } catch (err: any) {
       console.error(err);
@@ -149,9 +141,7 @@ const UpdateListing = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto" />
-        </div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
       </div>
     );
   }
@@ -165,7 +155,35 @@ const UpdateListing = () => {
           onSubmit={form.handleSubmit(onSubmit)}
           className="grid grid-cols-1 gap-5 border p-5 rounded-md"
         >
-          {/* SAME FIELDS AS CREATE FORM */}
+          {/* ACTIVE / DEACTIVATE SELECT */}
+          <FormField
+            control={form.control}
+            name="isActive"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Status</FormLabel>
+                <Select
+                  onValueChange={field.onChange}
+                  defaultValue={field.value}
+                >
+                  <FormControl>
+                    <SelectTrigger className="w-full">
+                      <SelectValue placeholder="Select status" />
+                    </SelectTrigger>
+                  </FormControl>
+
+                  <SelectContent>
+                    <SelectItem value="ACTIVE">ACTIVE</SelectItem>
+                    <SelectItem value="DEACTIVATE">DEACTIVATE</SelectItem>
+                  </SelectContent>
+                </Select>
+
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          {/* TITLE & CATEGORY */}
           <div className="grid lg:grid-cols-2 gap-5">
             <FormField
               control={form.control}
@@ -190,12 +208,12 @@ const UpdateListing = () => {
                   <FormControl>
                     <Input placeholder="Category" {...field} />
                   </FormControl>
-                  <FormMessage />
                 </FormItem>
               )}
             />
           </div>
 
+          {/* ITINERARY & FEE */}
           <div className="grid lg:grid-cols-2 gap-5">
             <FormField
               control={form.control}
@@ -206,7 +224,6 @@ const UpdateListing = () => {
                   <FormControl>
                     <Input placeholder="Itinerary" {...field} />
                   </FormControl>
-                  <FormMessage />
                 </FormItem>
               )}
             />
@@ -220,12 +237,12 @@ const UpdateListing = () => {
                   <FormControl>
                     <Input type="number" placeholder="Fee" {...field} />
                   </FormControl>
-                  <FormMessage />
                 </FormItem>
               )}
             />
           </div>
 
+          {/* DURATION & MEETING POINT */}
           <div className="grid lg:grid-cols-2 gap-5">
             <FormField
               control={form.control}
@@ -236,7 +253,6 @@ const UpdateListing = () => {
                   <FormControl>
                     <Input placeholder="Duration" {...field} />
                   </FormControl>
-                  <FormMessage />
                 </FormItem>
               )}
             />
@@ -250,12 +266,12 @@ const UpdateListing = () => {
                   <FormControl>
                     <Input placeholder="Meeting Point" {...field} />
                   </FormControl>
-                  <FormMessage />
                 </FormItem>
               )}
             />
           </div>
 
+          {/* GROUP SIZE & CITY */}
           <div className="grid lg:grid-cols-2 gap-5">
             <FormField
               control={form.control}
@@ -264,13 +280,8 @@ const UpdateListing = () => {
                 <FormItem>
                   <FormLabel>Max Group Size</FormLabel>
                   <FormControl>
-                    <Input
-                      type="number"
-                      placeholder="Max group size"
-                      {...field}
-                    />
+                    <Input type="number" placeholder="Group size" {...field} />
                   </FormControl>
-                  <FormMessage />
                 </FormItem>
               )}
             />
@@ -284,12 +295,12 @@ const UpdateListing = () => {
                   <FormControl>
                     <Input placeholder="City" {...field} />
                   </FormControl>
-                  <FormMessage />
                 </FormItem>
               )}
             />
           </div>
 
+          {/* LANGUAGE & IMAGE UPLOAD */}
           <div className="grid lg:grid-cols-2 gap-5">
             <FormField
               control={form.control}
@@ -317,58 +328,55 @@ const UpdateListing = () => {
             </FormItem>
           </div>
 
-          {/* Display existing images */}
+          {/* EXISTING IMAGES */}
           {existingImages.length > 0 && (
-            <div>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-2">
-                {existingImages.map((image, index) => (
-                  <div key={index} className="relative group">
-                    <Image
-                      src={image}
-                      alt={`Tour image ${index + 1}`}
-                      width={200}
-                      height={200}
-                      className="w-full h-32 object-cover rounded-md"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => removeExistingImage(index)}
-                      className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity"
-                    >
-                      <X className="w-4 h-4" />
-                    </button>
-                  </div>
-                ))}
-              </div>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {existingImages.map((image, index) => (
+                <div key={index} className="relative group">
+                  <Image
+                    src={image}
+                    alt="Existing"
+                    width={200}
+                    height={200}
+                    className="w-full h-32 object-cover rounded-md"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => removeExistingImage(index)}
+                    className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+              ))}
             </div>
           )}
 
-          {/* Display new image previews */}
+          {/* NEW IMAGE PREVIEWS */}
           {newImagePreviews.length > 0 && (
-            <div>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-2">
-                {newImagePreviews.map((preview, index) => (
-                  <div key={index} className="relative group">
-                    <Image
-                      src={preview}
-                      alt={`New image ${index + 1}`}
-                      width={200}
-                      height={200}
-                      className="w-full h-32 object-cover rounded-md"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => removeNewImage(index)}
-                      className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity"
-                    >
-                      <X className="w-4 h-4" />
-                    </button>
-                  </div>
-                ))}
-              </div>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {newImagePreviews.map((preview, index) => (
+                <div key={index} className="relative group">
+                  <Image
+                    src={preview}
+                    alt="Preview"
+                    width={200}
+                    height={200}
+                    className="w-full h-32 object-cover rounded-md"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => removeNewImage(index)}
+                    className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+              ))}
             </div>
           )}
 
+          {/* DESCRIPTION */}
           <FormField
             control={form.control}
             name="description"

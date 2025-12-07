@@ -40,6 +40,15 @@ export const listingApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Listing"],
     }),
+
+    // DELETE LISTING
+    deleteListing: build.mutation<any, string>({
+      query: (id) => ({
+        url: `/listing/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["Listing"],
+    })
   }),
 });
 
@@ -48,4 +57,5 @@ export const {
   useGetAllListingQuery,
   useGetSingleListingQuery,
   useUpdateListingMutation,
+  useDeleteListingMutation
 } = listingApi;

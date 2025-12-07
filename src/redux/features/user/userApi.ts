@@ -1,25 +1,16 @@
-// import { baseApi } from "@/redux/api/baseApi";
-
-
-// export const userApi = baseApi.injectEndpoints({
-//     endpoints: (build) => ({
-//         getMe: build.query({
-//             query: () => ({
-//                 url: "/user/get-me",
-//                 method: "GET",
-//             }),
-//             providesTags: ["User"],
-//         }),
-//     }),
-// });
-
-// export const { useGetMeQuery } = userApi;
-
-
 import { baseApi } from "@/redux/api/baseApi";
 
 export const userApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
+
+    // GET ALL USERS
+    getAllUsers: build.query({
+      query: () => ({
+        url: "/user/all-users",
+        method: "GET",
+      }),
+      providesTags: ["User"],
+    }),
 
     // GET CURRENT USER PROFILE
     getMe: build.query({
@@ -43,4 +34,4 @@ export const userApi = baseApi.injectEndpoints({
   }),
 });
 
-export const { useGetMeQuery, useUpdateUserMutation } = userApi;
+export const { useGetAllUsersQuery, useGetMeQuery, useUpdateUserMutation } = userApi;

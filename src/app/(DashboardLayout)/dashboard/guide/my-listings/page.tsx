@@ -27,15 +27,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
-import {
-  MoreHorizontal,
-  Edit,
-  Trash2,
-  Eye,
-  CirclePlus,
-  Search,
-  X,
-} from "lucide-react";
+import { MoreHorizontal, Edit, Eye, CirclePlus, Search, X } from "lucide-react";
 import Image from "next/image";
 import { useGetAllListingQuery } from "@/redux/features/listing/listingApi";
 
@@ -305,7 +297,7 @@ const MyListings = () => {
               <TableHead>Fee</TableHead>
               <TableHead>Duration</TableHead>
               <TableHead>Max Group</TableHead>
-              <TableHead>Status</TableHead>
+              <TableHead>Listing Status</TableHead>
               <TableHead className="text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
@@ -382,20 +374,12 @@ const MyListings = () => {
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
-                        <DropdownMenuItem>
-                          <Eye className="w-4 h-4 mr-2" />
-                          View Details
-                        </DropdownMenuItem>
                         <Link href={`/dashboard/guide/my-listings/${tour._id}`}>
                           <DropdownMenuItem>
                             <Edit className="w-4 h-4 mr-2" />
                             Edit
                           </DropdownMenuItem>
                         </Link>
-                        <DropdownMenuItem className="text-destructive">
-                          <Trash2 className="w-4 h-4 mr-2" />
-                          Delete
-                        </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableCell>

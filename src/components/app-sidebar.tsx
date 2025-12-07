@@ -39,7 +39,17 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         url: "/dashboard/admin/bookings",
         icon: CalendarCheck,
       },
+      {
+        title: "Pending Requests",
+        url: "/dashboard/admin/pending",
+        icon: CalendarCheck,
+      },
       { title: "Users", url: "/dashboard/admin/users", icon: Users },
+      {
+        title: "My Profile",
+        url: "/dashboard/admin/profile",
+        icon: User2,
+      },
       {
         title: "Change Password",
         url: "/dashboard/change-password",
