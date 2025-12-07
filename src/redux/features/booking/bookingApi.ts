@@ -11,6 +11,14 @@ export const bookingApi = baseApi.injectEndpoints({
       providesTags: ["Booking"],
     }),
 
+    getMyBookings: build.query({
+      query: () => ({
+        url: "/booking/my-bookings",
+        method: "GET",
+      }),
+      providesTags: ["Booking"],
+    }),
+
     getSingleBooking: build.query({
       query: (id: string) => ({
         url: `/booking/${id}`,
@@ -49,6 +57,7 @@ export const bookingApi = baseApi.injectEndpoints({
 
 export const {
   useGetAllBookingsQuery,
+  useGetMyBookingsQuery,
   useGetSingleBookingQuery,
   useCreateBookingMutation,
   useUpdateBookingStatusMutation,

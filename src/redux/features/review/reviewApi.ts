@@ -1,4 +1,3 @@
-// src/redux/features/review/reviewApi.ts
 import { baseApi } from "@/redux/api/baseApi";
 
 const reviewApi = baseApi.injectEndpoints({
@@ -25,20 +24,24 @@ const reviewApi = baseApi.injectEndpoints({
             ],
         }),
 
-        // Create a review
+        // Create a review - FIXED TYPE
         createReview: builder.mutation({
             query: (data: {
-                tour: string;
+                listing: string;  // ✅ Changed from 'tour' to 'listing'
+                guide: string;
                 rating: number;
                 comment: string;
-            }) => ({
-                url: "/review",
-                method: "POST",
-                body: data,
-            }),
+            }) => {
+                console.log("API sending review data:", data);
+                return {
+                    url: "/review/create",
+                    method: "POST",
+                    body: data,
+                };
+            },
             invalidatesTags: (_result, _error, arg) => [
-                { type: "Review", id: arg.tour },
-                { type: "Listing", id: arg.tour },
+                { type: "Review", id: arg.listing },  // ✅ Changed from arg.tour
+                { type: "Listing", id: arg.listing },
             ],
         }),
 

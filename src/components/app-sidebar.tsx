@@ -8,6 +8,7 @@ import {
   CalendarCheck,
   Heart,
   User2,
+  Lock,
 } from "lucide-react";
 import { TeamSwitcher } from "@/components/team-switcher";
 import {
@@ -64,16 +65,26 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       },
     ],
     TOURIST: [
-      { title: "Dashboard", url: "/dashboard/patient", icon: Home },
+      { title: "Dashboard", url: "/dashboard/tourist", icon: Home },
       {
         title: "My Trips",
-        url: "/dashboard/tourist/trips",
+        url: "/dashboard/tourist/my-trips",
         icon: CalendarCheck,
       },
       {
         title: "Wishlist",
         url: "/dashboard/tourist/wishlist",
         icon: Heart,
+      },
+      {
+        title: "My Profile",
+        url: "/dashboard/tourist/profile",
+        icon: User2,
+      },
+      {
+        title: "Change Password",
+        url: "/dashboard/change-password",
+        icon: Lock,
       },
     ],
   };
