@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // src/components/booking/BookingDialog.tsx
 "use client";
+
 import { useState } from "react";
 import { useCreateBookingMutation } from "@/redux/features/booking/bookingApi";
 import {
@@ -33,15 +34,16 @@ interface BookingDialogProps {
   fee: number;
 }
 
-export function BookingDialog({
+const BookingDialog = ({
   open,
   onOpenChange,
   listingId,
   listingTitle,
   fee,
-}: BookingDialogProps) {
+}: BookingDialogProps) => {
   const [date, setDate] = useState<Date>();
   const [time, setTime] = useState("");
+  const [popoverOpen, setPopoverOpen] = useState(false);
   const [createBooking, { isLoading }] = useCreateBookingMutation();
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -54,7 +56,7 @@ export function BookingDialog({
 
     try {
       const formattedDate = format(date, "yyyy-MM-dd");
-      
+
       const result = await createBooking({
         listing: listingId,
         date: formattedDate,
@@ -62,8 +64,7 @@ export function BookingDialog({
       }).unwrap();
 
       toast.success("Booking created successfully! Redirecting to payment...");
-      
-      // Redirect to payment URL
+
       if (result?.data?.paymentUrl) {
         window.location.href = result.data.paymentUrl;
       } else {
@@ -80,7 +81,7 @@ export function BookingDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[500px]">
+      <DialogContent className="sm:max-w-[500px] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Book Your Tour</DialogTitle>
           <DialogDescription>
@@ -93,10 +94,12 @@ export function BookingDialog({
             {/* Date Selection */}
             <div className="space-y-2">
               <Label>Select Date</Label>
-              <Popover>
+
+              <Popover open={popoverOpen} onOpenChange={setPopoverOpen}>
                 <PopoverTrigger asChild>
                   <Button
                     variant="outline"
+                    onClick={() => setPopoverOpen(true)}
                     className={cn(
                       "w-full justify-start text-left font-normal",
                       !date && "text-muted-foreground"
@@ -106,14 +109,16 @@ export function BookingDialog({
                     {date ? format(date, "PPP") : "Pick a date"}
                   </Button>
                 </PopoverTrigger>
+
                 <PopoverContent className="w-auto p-0" align="start">
                   <Calendar
                     mode="single"
                     selected={date}
-                    onSelect={setDate}
-                    disabled={(date) =>
-                      date < new Date() || date < new Date("1900-01-01")
-                    }
+                    onSelect={(selectedDate) => {
+                      setDate(selectedDate);
+                      setPopoverOpen(false);
+                    }}
+                    disabled={(day) => day < new Date()}
                     initialFocus
                   />
                 </PopoverContent>
@@ -139,24 +144,32 @@ export function BookingDialog({
             {/* Booking Summary */}
             <div className="rounded-lg bg-muted p-4 space-y-2">
               <h4 className="font-semibold mb-3">Booking Summary</h4>
+
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Tour Fee</span>
                 <span className="font-semibold">{fee} Tk</span>
               </div>
+
               {date && (
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Date</span>
-                  <span className="font-semibold">
-                    {format(date, "PPP")}
-                  </span>
+                  <span className="font-semibold">{format(date, "PPP")}</span>
                 </div>
               )}
+
               {time && (
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Time</span>
-                  <span className="font-semibold">{time}</span>
+
+                  <span className="font-semibold">
+                    {new Date(`1970-01-01T${time}:00`).toLocaleTimeString([], {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    })}
+                  </span>
                 </div>
               )}
+
               <div className="pt-3 mt-3 border-t flex justify-between">
                 <span className="font-semibold">Total Amount</span>
                 <span className="font-bold text-lg text-primary">{fee} Tk</span>
@@ -172,7 +185,8 @@ export function BookingDialog({
                     Secure Payment
                   </p>
                   <p className="text-muted-foreground">
-                    You will be redirected to a secure payment gateway to complete your booking.
+                    You will be redirected to a secure payment gateway to
+                    complete your booking.
                   </p>
                 </div>
               </div>
@@ -188,6 +202,7 @@ export function BookingDialog({
             >
               Cancel
             </Button>
+
             <Button type="submit" disabled={isLoading}>
               {isLoading ? (
                 <>
@@ -206,4 +221,5 @@ export function BookingDialog({
       </DialogContent>
     </Dialog>
   );
-}
+};
+export default BookingDialog;

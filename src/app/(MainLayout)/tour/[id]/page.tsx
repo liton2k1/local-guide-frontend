@@ -23,8 +23,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import Image from "next/image";
-import Hero from "@/components/main/home/Hero";
-import { BookingDialog } from "@/components/booking/BookingDialog";
+import BookingDialog from "@/components/booking/BookingDialog";
 
 const TourDetailsPage = () => {
   const params = useParams();
@@ -70,16 +69,7 @@ const TourDetailsPage = () => {
 
   return (
     <>
-      <Hero />
-      <div className="container mx-auto px-5 my-20">
-        {/* Back Button */}
-        <Link href="/tours">
-          <Button variant="ghost" className="mb-6">
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Tours
-          </Button>
-        </Link>
-
+      <div className="container mx-auto px-5 mt-5 mb-20">
         {/* Image Gallery */}
         <div className="mb-8">
           <div className="relative h-96 md:h-[500px] rounded-2xl overflow-hidden mb-4">

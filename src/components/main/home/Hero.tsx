@@ -2,10 +2,22 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Search } from "lucide-react";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 const Hero = () => {
   const [searchQuery, setSearchQuery] = useState("");
+  const router = useRouter();
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      router.push(`/tour?search=${encodeURIComponent(searchQuery.trim())}`);
+    } else {
+      router.push("/tour");
+    }
+  };
 
   return (
     <section className="relative overflow-hidden bg-linear-to-b to-secondary py-20">
@@ -34,17 +46,24 @@ const Hero = () => {
         {/* Search Bar */}
         <Card className="max-w-xl mx-auto shadow-none">
           <CardContent className="p-5">
-            <div className="flex flex-col md:flex-row gap-4">
-              <div className="flex-1">
-                <Input
-                  type="text"
-                  placeholder="Where are you going?"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                />
+            <form onSubmit={handleSearch}>
+              <div className="flex flex-col md:flex-row gap-4">
+                <div className="flex-1 relative">
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5" />
+                  <Input
+                    type="text"
+                    placeholder="Search by city, category, or tour name..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="pl-10"
+                  />
+                </div>
+                <Button type="submit" size="lg">
+                  <Search className="w-4 h-4 mr-2" />
+                  Search
+                </Button>
               </div>
-              <Button size="lg">Search</Button>
-            </div>
+            </form>
           </CardContent>
         </Card>
       </div>
