@@ -2,7 +2,8 @@ import { baseApi } from "@/redux/api/baseApi";
 
 const reviewApi = baseApi.injectEndpoints({
     endpoints: (builder) => ({
-        // Get tour rating and reviews count
+
+        // Get tour rating
         getTourRating: builder.query({
             query: (tourId: string) => ({
                 url: `/review/tour/${tourId}/rating`,
@@ -13,7 +14,7 @@ const reviewApi = baseApi.injectEndpoints({
             ],
         }),
 
-        // Get all reviews for a tour
+        // Get all reviews
         getTourReviews: builder.query({
             query: (tourId: string) => ({
                 url: `/review/tour/${tourId}`,
@@ -24,10 +25,10 @@ const reviewApi = baseApi.injectEndpoints({
             ],
         }),
 
-        // Create a review - FIXED TYPE
+        // Create a review 
         createReview: builder.mutation({
             query: (data: {
-                listing: string;  // ✅ Changed from 'tour' to 'listing'
+                listing: string;
                 guide: string;
                 rating: number;
                 comment: string;
@@ -40,7 +41,7 @@ const reviewApi = baseApi.injectEndpoints({
                 };
             },
             invalidatesTags: (_result, _error, arg) => [
-                { type: "Review", id: arg.listing },  // ✅ Changed from arg.tour
+                { type: "Review", id: arg.listing },
                 { type: "Listing", id: arg.listing },
             ],
         }),
@@ -68,7 +69,7 @@ const reviewApi = baseApi.injectEndpoints({
             ],
         }),
 
-        // Get user's reviews
+        // Get user reviews
         getMyReviews: builder.query({
             query: () => ({
                 url: "/review/my-reviews",

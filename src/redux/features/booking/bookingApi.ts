@@ -1,8 +1,9 @@
-// src/redux/features/booking/bookingApi.ts
 import { baseApi } from "@/redux/api/baseApi";
 
 export const bookingApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
+
+    // Get all bookings
     getAllBookings: build.query({
       query: () => ({
         url: "/booking/get-all",
@@ -11,6 +12,7 @@ export const bookingApi = baseApi.injectEndpoints({
       providesTags: ["Booking"],
     }),
 
+    // Get my bookings
     getMyBookings: build.query({
       query: () => ({
         url: "/booking/my-bookings",
@@ -19,6 +21,7 @@ export const bookingApi = baseApi.injectEndpoints({
       providesTags: ["Booking"],
     }),
 
+    // Get single booking
     getSingleBooking: build.query({
       query: (id: string) => ({
         url: `/booking/${id}`,
@@ -27,6 +30,7 @@ export const bookingApi = baseApi.injectEndpoints({
       providesTags: (_result, _error, id) => [{ type: "Booking", id }],
     }),
 
+    // Create a booking
     createBooking: build.mutation({
       query: (data) => ({
         url: "/booking/create",
@@ -36,6 +40,7 @@ export const bookingApi = baseApi.injectEndpoints({
       invalidatesTags: ["Booking", "Listing"],
     }),
 
+    // Update booking status
     updateBookingStatus: build.mutation({
       query: ({ bookingId, status }: { bookingId: string; status: string }) => ({
         url: `/booking/${bookingId}/status`,
@@ -45,6 +50,7 @@ export const bookingApi = baseApi.injectEndpoints({
       invalidatesTags: ["Booking"],
     }),
 
+    // Cancel a booking
     cancelBooking: build.mutation({
       query: (bookingId: string) => ({
         url: `/booking/${bookingId}`,
@@ -53,6 +59,7 @@ export const bookingApi = baseApi.injectEndpoints({
       invalidatesTags: ["Booking"],
     }),
 
+    // Delete a booking
     deleteBooking: build.mutation({
       query: (bookingId: string) => ({
         url: `/booking/${bookingId}`,

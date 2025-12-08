@@ -1,93 +1,148 @@
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Star } from "lucide-react";
+  MapPin,
+  TrendingUp,
+  Building2,
+  Landmark,
+  Mountain,
+  Waves,
+  LucideProps,
+} from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
+import { ForwardRefExoticComponent, RefAttributes } from "react";
+
+export type TCity = {
+  id: number;
+  name: string;
+  country: string;
+  tours: number;
+  image: string;
+  icon: ForwardRefExoticComponent<
+    Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>
+  >;
+  description: string;
+};
 
 const Featured = () => {
-  const featuredGuides = [
+  const featuredCities = [
     {
       id: 1,
-      name: "Sarah Johnson",
-      specialty: "Historical Tours",
-      rating: 4.9,
-      tours: 127,
+      name: "Dhaka",
+      country: "Bangladesh",
+      tours: 45,
       image:
-        "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop",
-      price: "$45/hour",
+        "https://images.unsplash.com/photo-1605640840605-14ac1855827b?w=500&q=80",
+      icon: Building2,
+      description: "Vibrant capital with rich history",
     },
     {
       id: 2,
-      name: "Miguel Rodriguez",
-      specialty: "Food & Culture",
-      rating: 5.0,
-      tours: 203,
+      name: "Chittagong",
+      country: "Bangladesh",
+      tours: 32,
       image:
-        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop",
-      price: "$55/hour",
+        "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=500&q=80",
+      icon: Waves,
+      description: "Port city with coastal beauty",
     },
     {
       id: 3,
-      name: "Yuki Tanaka",
-      specialty: "Adventure Tours",
-      rating: 4.8,
-      tours: 89,
+      name: "Sylhet",
+      country: "Bangladesh",
+      tours: 28,
       image:
-        "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop",
-      price: "$60/hour",
+        "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&q=80",
+      icon: Mountain,
+      description: "Tea gardens and natural wonders",
+    },
+    {
+      id: 4,
+      name: "Cox's Bazar",
+      country: "Bangladesh",
+      tours: 38,
+      image:
+        "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=500&q=80",
+      icon: Waves,
+      description: "World's longest natural beach",
+    },
+    {
+      id: 5,
+      name: "Rajshahi",
+      country: "Bangladesh",
+      tours: 22,
+      image:
+        "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=500&q=80",
+      icon: Landmark,
+      description: "Silk city with ancient heritage",
+    },
+    {
+      id: 6,
+      name: "Khulna",
+      country: "Bangladesh",
+      tours: 25,
+      image:
+        "https://images.unsplash.com/photo-1587974928442-77dc3e0dba72?w=500&q=80",
+      icon: Mountain,
+      description: "Gateway to Sundarbans",
     },
   ];
+
   return (
     <div className="container mx-auto px-5 mt-20">
-      <div className="text-center mb-12">
-        <h2 className="text-3xl font-bold mb-4">Top Rated Guides</h2>
-        <p className="text-muted-foreground">
-          Meet our most experienced and loved local experts
-        </p>
-      </div>
-      <div className="grid md:grid-cols-3 gap-8">
-        {featuredGuides.map((guide) => (
-          <Card key={guide.id} className="overflow-hidden shadow-none p-0">
-            <div className="relative h-64 overflow-hidden">
-              <Image
-                src={guide.image}
-                alt={guide.name}
-                // fill
-                height={200}
-                width={200}
-                className="w-full h-full hover:scale-110 transition-transform duration-300"
-              />
-              <Badge className="absolute top-4 right-4 bg-background/95 backdrop-blur">
-                <Star className="w-4 h-4 text-yellow-500 fill-current mr-1" />
-                {guide.rating}
-              </Badge>
-            </div>
-            <CardHeader>
-              <CardTitle>{guide.name}</CardTitle>
-              <CardDescription className="text-primary">
-                {guide.specialty}
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="flex items-center justify-between text-sm text-muted-foreground mb-4">
-                <span>{guide.tours} tours completed</span>
-                <span className="font-semibold text-foreground">
-                  {guide.price}
-                </span>
+      {/* Featured Cities Section */}
+      <h2 className="text-3xl font-bold mb-4 text-center">Featured Cities</h2>
+      <p className="text-center text-muted-foreground mb-8 max-w-2xl mx-auto">
+        Explore the most popular destinations in Bangladesh with local guides
+      </p>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {featuredCities.map((city: TCity) => {
+          const CityIcon = city.icon;
+          return (
+            <Card
+              key={city.id}
+              className="group cursor-pointer overflow-hidden transition-all shadow-none p-0"
+            >
+              <div className="relative h-48 overflow-hidden">
+                <Image
+                  src={city.image}
+                  alt={city.name}
+                  fill
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-transparent" />
+
+                {/* City Icon */}
+                <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full p-2">
+                  <CityIcon className="w-5 h-5 text-primary" />
+                </div>
+
+                {/* City Info Overlay */}
+                <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
+                  <h3 className="text-xl font-bold mb-1">{city.name}</h3>
+                  <p className="text-sm text-white/90 mb-2">{city.country}</p>
+                  <div className="flex items-center gap-2 text-sm">
+                    <MapPin className="w-4 h-4" />
+                    <span>{city.tours} tours available</span>
+                  </div>
+                </div>
               </div>
-            </CardContent>
-            <CardFooter className="mb-5">
-              <Button className="w-full">View Profile</Button>
-            </CardFooter>
-          </Card>
-        ))}
+
+              <CardContent className="p-4">
+                <p className="text-sm text-muted-foreground line-clamp-2">
+                  {city.description}
+                </p>
+                <Link href="/tour">
+                  <button className="mt-3 text-sm font-semibold text-primary hover:text-primary/80 transition-colors flex items-center gap-1">
+                    Explore Tours
+                    <TrendingUp className="w-4 h-4" />
+                  </button>
+                </Link>
+              </CardContent>
+            </Card>
+          );
+        })}
       </div>
     </div>
   );

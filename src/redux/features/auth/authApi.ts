@@ -3,6 +3,8 @@ import { baseApi } from "@/redux/api/baseApi";
 
 export const authApi = baseApi.injectEndpoints({
     endpoints: (build) => ({
+
+        // User Registration
         userRegister: build.mutation({
             query: (registerData) => ({
                 url: '/user/register',
@@ -11,6 +13,8 @@ export const authApi = baseApi.injectEndpoints({
             }),
             invalidatesTags: ["Auth"],
         }),
+
+        // User Login
         userLogin: build.mutation({
             query: (loginData) => ({
                 url: "/auth/login",
@@ -20,6 +24,7 @@ export const authApi = baseApi.injectEndpoints({
             invalidatesTags: ["Auth"],
         }),
 
+        // User Logout
         logout: build.mutation({
             query: () => ({
                 url: "/auth/logout",
@@ -27,6 +32,8 @@ export const authApi = baseApi.injectEndpoints({
             }),
             invalidatesTags: ["Auth"],
         }),
+
+        // Change Password
         changePassword: build.mutation({
             query: (data) => ({
                 url: "/auth/change-password",
@@ -36,6 +43,8 @@ export const authApi = baseApi.injectEndpoints({
             }),
             invalidatesTags: ["Auth"],
         }),
+
+        // Forgot Password
         forgotPassword: build.mutation({
             query: (data) => ({
                 url: "/auth/forgot-password",
@@ -44,6 +53,8 @@ export const authApi = baseApi.injectEndpoints({
             }),
             invalidatesTags: ["Auth"],
         }),
+
+        // Reset Password
         resetPassword: build.mutation({
             query: (data) => ({
                 url: "/auth/reset-password",

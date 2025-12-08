@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 const CTA = () => {
   return (
@@ -12,12 +13,16 @@ const CTA = () => {
           local guides
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Button size="lg" variant="secondary">
-            Book a Tour
-          </Button>
-          <Button size="lg" variant="secondary">
-            Become a Guide
-          </Button>
+          <Link href="/tour">
+            <Button size="lg" variant="secondary">
+              Book a Tour
+            </Button>
+          </Link>
+          <Link href="/register">
+            <Button size="lg" variant="secondary">
+              Become a Guide
+            </Button>
+          </Link>
         </div>
       </div>
     </section>

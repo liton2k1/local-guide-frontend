@@ -3,6 +3,8 @@ import { baseApi } from "@/redux/api/baseApi";
 
 export const listingApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
+
+    // Create Listing
     createListing: build.mutation<any, FormData>({
       query: (formData) => ({
         url: "/listing/create",
@@ -12,7 +14,7 @@ export const listingApi = baseApi.injectEndpoints({
       invalidatesTags: ["Listing"],
     }),
 
-    // GET ALL LISTING
+    // Get all listing
     getAllListing: build.query<any, Record<string, any>>({
       query: (params) => ({
         url: "/listing/get-all",
@@ -22,7 +24,7 @@ export const listingApi = baseApi.injectEndpoints({
       providesTags: ["Listing"],
     }),
 
-    // GET SINGLE LISTING
+    // Get single listing
     getSingleListing: build.query<any, string>({
       query: (id) => ({
         url: `/listing/${id}`,
@@ -31,7 +33,7 @@ export const listingApi = baseApi.injectEndpoints({
       providesTags: ["Listing"],
     }),
 
-    // UPDATE LISTING
+    // Update listing
     updateListing: build.mutation<any, { id: string; data: FormData }>({
       query: ({ id, data }) => ({
         url: `/listing/${id}`,
@@ -41,7 +43,7 @@ export const listingApi = baseApi.injectEndpoints({
       invalidatesTags: ["Listing"],
     }),
 
-    // DELETE LISTING
+    // Delete listing
     deleteListing: build.mutation<any, string>({
       query: (id) => ({
         url: `/listing/${id}`,
