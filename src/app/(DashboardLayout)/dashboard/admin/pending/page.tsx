@@ -23,6 +23,7 @@ import {
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Trash2 } from "lucide-react";
 
 const getStatusColor = (status: string) => {
   switch (status) {
@@ -49,6 +50,8 @@ const Pending = () => {
   const bookings = (data?.data || []).filter(
     (booking: any) => booking.status === "PENDING"
   );
+
+  console.log("Booking ==>", bookings);
 
   // handler for update
   const handleStatusChange = async (bookingId: string, newStatus: string) => {
@@ -85,14 +88,14 @@ const Pending = () => {
   }
 
   return (
-    <div className="p-6">
+    <div className="border rounded-lg p-5">
       <h1 className="text-2xl font-bold mb-4">Pending Requests</h1>
 
       <div className="border rounded-lg">
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Tour</TableHead>
+              <TableHead>Listing</TableHead>
               <TableHead>Tourist</TableHead>
               <TableHead>Date</TableHead>
               <TableHead>Time</TableHead>
@@ -113,7 +116,7 @@ const Pending = () => {
 
             {bookings.map((booking: any) => (
               <TableRow key={booking._id}>
-                <TableCell>{booking.tour?.title || "N/A"}</TableCell>
+                <TableCell>{booking.listing?.title || "N/A"}</TableCell>
                 <TableCell>{booking.tourist?.name || "N/A"}</TableCell>
                 <TableCell>{booking.date}</TableCell>
                 <TableCell>{booking.time}</TableCell>
@@ -152,6 +155,11 @@ const Pending = () => {
                 </TableCell>
 
                 <TableCell>{booking.payment?.amount || "N/A"}</TableCell>
+                <TableCell className="text-right">
+                  <Button variant="destructive">
+                    <Trash2 className="w-4 h-4" />
+                  </Button>
+                </TableCell>
               </TableRow>
             ))}
           </TableBody>

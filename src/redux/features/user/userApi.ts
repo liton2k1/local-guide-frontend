@@ -3,7 +3,7 @@ import { baseApi } from "@/redux/api/baseApi";
 export const userApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
 
-    // GET ALL USERS
+    // Get all users
     getAllUsers: build.query({
       query: () => ({
         url: "/user/all-users",
@@ -12,7 +12,7 @@ export const userApi = baseApi.injectEndpoints({
       providesTags: ["User"],
     }),
 
-    // GET CURRENT USER PROFILE
+    // Get current user
     getMe: build.query({
       query: () => ({
         url: "/user/get-me",
@@ -21,12 +21,21 @@ export const userApi = baseApi.injectEndpoints({
       providesTags: ["User"],
     }),
 
-    // UPDATE USER WITH FORM DATA
+    // Update user with form data
     updateUser: build.mutation({
       query: ({ id, data }) => ({
         url: `/user/${id}`,
         method: "PATCH",
-        body: data, // FormData
+        body: data,
+      }),
+      invalidatesTags: ["User"],
+    }),
+
+    // Delete user
+    deleteUser: build.mutation({
+      query: (id) => ({
+        url: `/user/${id}`,
+        method: "DELETE",
       }),
       invalidatesTags: ["User"],
     }),
@@ -34,4 +43,4 @@ export const userApi = baseApi.injectEndpoints({
   }),
 });
 
-export const { useGetAllUsersQuery, useGetMeQuery, useUpdateUserMutation } = userApi;
+export const { useGetAllUsersQuery, useGetMeQuery, useUpdateUserMutation, useDeleteUserMutation } = userApi;

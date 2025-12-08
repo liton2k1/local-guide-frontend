@@ -52,6 +52,14 @@ export const bookingApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Booking"],
     }),
+
+    deleteBooking: build.mutation({
+      query: (bookingId: string) => ({
+        url: `/booking/${bookingId}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["Booking"],
+    }),
   }),
 });
 
@@ -62,4 +70,5 @@ export const {
   useCreateBookingMutation,
   useUpdateBookingStatusMutation,
   useCancelBookingMutation,
+  useDeleteBookingMutation,
 } = bookingApi;

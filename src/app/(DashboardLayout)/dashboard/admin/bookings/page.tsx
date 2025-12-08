@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 import { Button } from "@/components/ui/button";
@@ -10,15 +11,12 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { useGetAllBookingsQuery } from "@/redux/features/booking/bookingApi";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Edit, Eye, MoreHorizontal, Trash2 } from "lucide-react";
-import Link from "next/link";
+  useDeleteBookingMutation,
+  useGetAllBookingsQuery,
+} from "@/redux/features/booking/bookingApi";
+import { Trash2 } from "lucide-react";
+import { toast } from "sonner";
 
 type PaymentStatus = "PAID" | "UNPAID" | "CANCELLED" | "FAILED" | "REFUNDED";
 
@@ -40,10 +38,21 @@ const bookingColor: Record<BookingStatus, string> = {
 };
 
 const BookingsPage = () => {
+  const [deleteListing] = useDeleteBookingMutation();
   const { data, isLoading, isError } = useGetAllBookingsQuery(undefined);
   // const bookings = data?.data || [];
 
   // console.log("Booking ===>", data);
+
+  // DELETE FUNCTION
+  const handleDelete = async (id: string) => {
+    try {
+      await deleteListing(id).unwrap();
+      toast.success("Booking deleted successfully!");
+    } catch (error: any) {
+      toast.error("Failed to delete booking!");
+    }
+  };
 
   if (isLoading) {
     return (
@@ -73,8 +82,10 @@ const BookingsPage = () => {
     (booking: any) => booking.status === "CONFIRMED"
   );
 
+  console.log("Booking ===>", bookings);
+
   return (
-    <div className="p-6">
+    <div className="border rounded-lg p-5">
       <h1 className="text-2xl font-bold mb-4">All Bookings</h1>
 
       <div className="border rounded-lg">
@@ -145,29 +156,12 @@ const BookingsPage = () => {
 
                   <TableCell>{booking.payment?.amount || "N/A"}</TableCell>
                   <TableCell className="text-right">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon">
-                          <MoreHorizontal className="w-4 h-4" />
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuItem>
-                          <Eye className="w-4 h-4 mr-2" />
-                          View Details
-                        </DropdownMenuItem>
-                        <Link href="/">
-                          <DropdownMenuItem>
-                            <Edit className="w-4 h-4 mr-2" />
-                            Edit
-                          </DropdownMenuItem>
-                        </Link>
-                        <DropdownMenuItem className="text-destructive">
-                          <Trash2 className="w-4 h-4 mr-2" />
-                          Delete
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
+                    <Button
+                      onClick={() => handleDelete(booking._id)}
+                      variant="destructive"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </Button>
                   </TableCell>
                 </TableRow>
               );

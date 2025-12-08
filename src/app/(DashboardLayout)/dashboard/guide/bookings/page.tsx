@@ -36,7 +36,7 @@ const bookingColor: Record<BookingStatus, string> = {
 const BookingsPage = () => {
   const { data, isLoading, isError } = useGetAllBookingsQuery(undefined);
 
-  console.log("Booking ===>", data);
+  // console.log("Booking ===>", data);
 
   if (isLoading) {
     return (

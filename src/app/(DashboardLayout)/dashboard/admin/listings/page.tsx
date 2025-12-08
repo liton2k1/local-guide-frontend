@@ -170,8 +170,8 @@ const MyListings = () => {
     <div className="lg:p-5">
       {/* HEADER */}
       <div className="mb-5">
-        <h1 className="text-3xl font-bold">Tour Listings</h1>
-        <p className="text-muted-foreground mt-1">Manage your tour listings</p>
+        <h1 className="text-3xl font-bold">All Listings</h1>
+        <p className="text-muted-foreground mt-1">Manage your listings</p>
       </div>
 
       {/* SEARCH BAR */}
@@ -334,7 +334,7 @@ const MyListings = () => {
                   {hasActiveFilters ? (
                     <>
                       <p className="text-muted-foreground mb-2">
-                        No tours found matching your filters
+                        No listing found matching your filters
                       </p>
                       <Button variant="link" onClick={clearFilters}>
                         Clear all filters
@@ -342,10 +342,10 @@ const MyListings = () => {
                     </>
                   ) : (
                     <>
-                      <p className="text-muted-foreground">No tours found</p>
-                      <Link href="/dashboard/guide/my-listings/add-listing">
+                      <p className="text-muted-foreground">No listing found</p>
+                      <Link href="/dashboard/admin/listings/add-listing">
                         <Button variant="link" className="mt-2">
-                          Create your first tour
+                          Create your first listing
                         </Button>
                       </Link>
                     </>

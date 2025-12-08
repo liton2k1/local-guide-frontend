@@ -1,7 +1,11 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { useGetAllUsersQuery } from "@/redux/features/user/userApi";
+import {
+  useDeleteUserMutation,
+  useGetAllUsersQuery,
+} from "@/redux/features/user/userApi";
 import {
   Table,
   TableHeader,
@@ -20,9 +24,20 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { MoreHorizontal, Edit, Trash2, Eye } from "lucide-react";
 import Image from "next/image";
+import { toast } from "sonner";
 
 const UserManagementPage = () => {
   const { data, isLoading, isError } = useGetAllUsersQuery({});
+  const [deleteListing] = useDeleteUserMutation();
+
+  const handleDelete = async (id: string) => {
+    try {
+      await deleteListing(id).unwrap();
+      toast.success("User deleted successfully!");
+    } catch (error: any) {
+      toast.error(error?.data?.message || "Failed to delete user!");
+    }
+  };
 
   if (isLoading) {
     return (
@@ -50,7 +65,7 @@ const UserManagementPage = () => {
   const users = data?.data || [];
 
   return (
-    <div className="p-6">
+    <div className="border rounded-lg p-5">
       <h1 className="text-2xl font-bold mb-4">User Management</h1>
 
       <div className="border rounded-lg overflow-x-auto">
@@ -112,27 +127,12 @@ const UserManagementPage = () => {
                   {new Date(user.createdAt).toLocaleDateString()}
                 </TableCell>
                 <TableCell className="text-end">
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="icon">
-                        <MoreHorizontal className="w-4 h-4" />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuItem>
-                        <Eye className="w-4 h-4 mr-2" />
-                        View
-                      </DropdownMenuItem>
-                      <DropdownMenuItem>
-                        <Edit className="w-4 h-4 mr-2" />
-                        Edit
-                      </DropdownMenuItem>
-                      <DropdownMenuItem className="text-destructive">
-                        <Trash2 className="w-4 h-4 mr-2" />
-                        Delete
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+                  <Button
+                    onClick={() => handleDelete(user._id)}
+                    variant="destructive"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </Button>
                 </TableCell>
               </TableRow>
             ))}
