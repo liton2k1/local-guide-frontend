@@ -22,7 +22,7 @@ const navigationLinks = [
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
   { href: "/service", label: "Service" },
-  { href: "/price", label: "Price" },
+  { href: "/register", label: "Become a Guide" },
   { href: "/tour", label: "Explore Tour" },
 ];
 
