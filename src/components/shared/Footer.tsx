@@ -10,7 +10,7 @@ const Footer = () => {
           <div>
             <div className="flex items-center gap-2 mb-4">
               <Command className="w-10 h-10 text-primary" />
-              <span className="text-xl font-bold text-gray-900 dark:text-white">
+              <span className="text-xl font-bold text-primary dark:text-white">
                 Local Guide
               </span>
             </div>
