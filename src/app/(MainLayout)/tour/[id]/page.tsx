@@ -18,6 +18,8 @@ import {
   Calendar,
   ArrowLeft,
   Banknote,
+  Phone,
+  Mail,
 } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -329,8 +331,16 @@ const TourDetailsPage = () => {
                       <span>{listing.guide.address}</span>
                     </div>
                     <div className="flex items-center gap-3 text-sm">
+                      <Phone className="w-4 h-4 text-muted-foreground" />
+                      <span>{listing.guide.phone}</span>
+                    </div>
+                    <div className="flex items-center gap-3 text-sm">
+                      <Mail className="w-4 h-4 text-muted-foreground" />
+                      <span>{listing.guide.email}</span>
+                    </div>
+                    <div className="flex items-center gap-3 text-sm">
                       <Banknote className="w-4 h-4 text-muted-foreground" />
-                      <span>{listing.guide.dailyRate} Tk (Per day)</span>
+                      <span>{listing.guide.dailyRate || 0} Tk (Per day)</span>
                     </div>
                   </div>
 

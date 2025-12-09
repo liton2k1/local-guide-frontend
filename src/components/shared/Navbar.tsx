@@ -19,9 +19,9 @@ import UserMenu from "../nav-user";
 
 const navigationLinks = [
   { href: "/", label: "Home" },
+  { href: "/register", label: "Become a Guide" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
-  { href: "/register", label: "Become a Guide" },
   { href: "/tour", label: "Explore Tour" },
 ];
 

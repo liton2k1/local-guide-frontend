@@ -25,6 +25,7 @@ import {
   Search,
   Filter,
   X,
+  Heart,
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -42,6 +43,7 @@ const Tour = () => {
   const [city, setCity] = useState("");
   const [sortBy, setSortBy] = useState("");
   const [showFilters, setShowFilters] = useState(false);
+  const [wishlist, setWishlist] = useState<string[]>([]);
 
   const queryParams: Record<string, any> = {};
   if (searchQuery) queryParams.searchTerm = searchQuery;
@@ -73,6 +75,19 @@ const Tour = () => {
     return [...new Set(cities)].sort() as string[];
   }, [allListings]);
 
+  // Load wishlist from localStorage on mount
+  useEffect(() => {
+    const savedWishlist = localStorage.getItem("tourWishlist");
+    if (savedWishlist) {
+      try {
+        setWishlist(JSON.parse(savedWishlist));
+      } catch (error) {
+        console.error("Error loading wishlist:", error);
+        setWishlist([]);
+      }
+    }
+  }, []);
+
   useEffect(() => {
     const urlSearch = searchParams.get("search");
     if (urlSearch) {
@@ -93,6 +108,22 @@ const Tour = () => {
     setCity("");
     setSortBy("");
     router.push("/tour");
+  };
+
+  const toggleWishlist = (listingId: string) => {
+    setWishlist((prev) => {
+      const newWishlist = prev.includes(listingId)
+        ? prev.filter((id) => id !== listingId)
+        : [...prev, listingId];
+
+      // Save to localStorage
+      localStorage.setItem("tourWishlist", JSON.stringify(newWishlist));
+      return newWishlist;
+    });
+  };
+
+  const isInWishlist = (listingId: string) => {
+    return wishlist.includes(listingId);
   };
 
   const hasActiveFilters = searchQuery || category || city || sortBy;
@@ -337,7 +368,21 @@ const Tour = () => {
                       </Badge>
                     </div>
 
-                    <div className="absolute top-4 right-4">
+                    <div className="absolute top-4 right-4 flex gap-2">
+                      <Button
+                        size="icon"
+                        variant="secondary"
+                        className="bg-white/90 hover:bg-white backdrop-blur-sm h-8 w-8"
+                        onClick={() => toggleWishlist(listing._id)}
+                      >
+                        <Heart
+                          className={`w-4 h-4 transition-colors ${
+                            isInWishlist(listing._id)
+                              ? "fill-red-500 text-red-500"
+                              : "text-gray-600"
+                          }`}
+                        />
+                      </Button>
                       <Badge className="bg-primary/90 backdrop-blur-sm">
                         <Award className="w-3 h-3 mr-1" />
                         {listing.category}
