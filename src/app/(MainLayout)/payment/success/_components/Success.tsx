@@ -14,14 +14,12 @@ const Success = () => {
     "loading"
   );
 
-  // Get the correct parameter names from your URL
   const transactionId = searchParams.get("transactionId");
   const message = searchParams.get("message");
   const amount = searchParams.get("amount");
   const paymentStatus = searchParams.get("status");
 
   useEffect(() => {
-    // Check if payment was successful
     if (paymentStatus === "success" && transactionId) {
       setStatus("success");
     } else {
@@ -33,7 +31,7 @@ const Success = () => {
     return (
       <div className="min-h-screen flex items-center justify-center bg-linear-to-b from-background to-muted/20">
         <div className="container mx-auto px-5 py-20">
-          <Card className="max-w-md mx-auto shadow-lg">
+          <Card className="max-w-md mx-auto shadow-none">
             <CardContent className="p-8 text-center">
               <Loader2 className="w-16 h-16 mx-auto mb-4 animate-spin text-primary" />
               <h2 className="text-2xl font-bold mb-2">Verifying Payment...</h2>
@@ -53,7 +51,6 @@ const Success = () => {
         <div className="container mx-auto px-5 py-20">
           <Card className="max-w-lg mx-auto shadow-none">
             <CardContent className="p-8">
-              {/* Success Icon */}
               <div className="text-center mb-6">
                 <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4 animate-bounce">
                   <CheckCircle className="w-12 h-12 text-green-600" />
@@ -70,7 +67,6 @@ const Success = () => {
 
               <Separator className="my-6" />
 
-              {/* Payment Details */}
               <div className="space-y-4">
                 <div className="bg-muted/50 p-4 rounded-lg">
                   <div className="flex justify-between items-center mb-3">
@@ -120,21 +116,12 @@ const Success = () => {
 
               <Separator className="my-6" />
 
-              {/* Action Buttons */}
               <div className="space-y-3">
                 <Link href="/dashboard/tourist/my-trips">
                   <Button className="w-full h-12 text-base">
                     View My Bookings
                   </Button>
                 </Link>
-                {/* <Button
-                  variant="ghost"
-                  className="w-full h-12 text-base"
-                  onClick={() => window.print()}
-                >
-                  <Download className="w-4 h-4 mr-2" />
-                  Download Receipt
-                </Button> */}
               </div>
             </CardContent>
           </Card>

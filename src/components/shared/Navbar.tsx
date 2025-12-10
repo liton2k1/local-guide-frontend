@@ -28,12 +28,11 @@ const navigationLinks = [
 const Navbar = () => {
   const { data: profileData } = useGetMeQuery(null);
   const user = profileData?.data;
-  // console.log("User data ==>", user);
 
   return (
     <header className="bg-white dark:bg-gray-900 border-b sticky top-0 z-50">
       <div className="container mx-auto px-5 flex h-16 items-center justify-between gap-4">
-        {/* LEFT SIDE (mobile icon + logo) */}
+
         <div className="hidden lg:block">
           <div className="flex items-center gap-2">
             <Command className="lg:w-10 w-5 lg:h-10 h-5 text-primary" />
@@ -43,9 +42,7 @@ const Navbar = () => {
           </div>
         </div>
 
-        {/* Middle (navigation links) */}
         <div className="flex items-center gap-4">
-          {/* Mobile Menu Icon (always left) */}
           <Popover>
             <PopoverTrigger asChild>
               <Button className="md:hidden group" variant="ghost" size="icon">
@@ -96,7 +93,6 @@ const Navbar = () => {
             </PopoverContent>
           </Popover>
 
-          {/* Logo */}
           <div className="lg:hidden block">
             <div className="flex items-center gap-2">
               <Command className="lg:w-10 w-5 lg:h-10 h-5 text-primary" />
@@ -106,7 +102,6 @@ const Navbar = () => {
             </div>
           </div>
 
-          {/* Desktop Navigation */}
           <NavigationMenu className="hidden md:block">
             <NavigationMenuList className="flex gap-2">
               {navigationLinks.map((link) => (
@@ -123,7 +118,6 @@ const Navbar = () => {
           </NavigationMenu>
         </div>
 
-        {/* RIGHT SIDE */}
         <div className="flex items-center gap-4">
           <UserMenu user={user} />
           <ModeToggle />

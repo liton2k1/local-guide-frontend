@@ -24,6 +24,25 @@ export const listingApi = baseApi.injectEndpoints({
       providesTags: ["Listing"],
     }),
 
+    // Get my listings
+    getMyListings: build.query<any, Record<string, any>>({
+      query: (params) => ({
+        url: "/listing/my-listings",
+        method: "GET",
+        params,
+      }),
+      providesTags: ["Listing"],
+    }),
+
+    // Get guide's bookings
+    getGuideBookings: build.query({
+      query: () => ({
+        url: "/booking/guide-bookings",
+        method: "GET",
+      }),
+      providesTags: ["Booking"],
+    }),
+
     // Get single listing
     getSingleListing: build.query<any, string>({
       query: (id) => ({
@@ -57,6 +76,8 @@ export const listingApi = baseApi.injectEndpoints({
 export const {
   useCreateListingMutation,
   useGetAllListingQuery,
+  useGetMyListingsQuery,
+  useGetGuideBookingsQuery,
   useGetSingleListingQuery,
   useUpdateListingMutation,
   useDeleteListingMutation

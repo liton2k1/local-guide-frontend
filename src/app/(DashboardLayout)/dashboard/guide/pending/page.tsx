@@ -9,10 +9,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import {
-  useGetAllBookingsQuery,
-  useUpdateBookingStatusMutation,
-} from "@/redux/features/booking/bookingApi";
+import { useUpdateBookingStatusMutation } from "@/redux/features/booking/bookingApi";
 import {
   Select,
   SelectContent,
@@ -23,6 +20,7 @@ import {
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { useGetGuideBookingsQuery } from "@/redux/features/listing/listingApi";
 
 const getStatusColor = (status: string) => {
   switch (status) {
@@ -42,15 +40,13 @@ const getStatusColor = (status: string) => {
 };
 
 const Pending = () => {
-  const { data, isLoading, isError, refetch } = useGetAllBookingsQuery({});
+  const { data, isLoading, isError, refetch } = useGetGuideBookingsQuery({});
   const [updateStatus] = useUpdateBookingStatusMutation();
 
-  // show only confirmed bookings
   const bookings = (data?.data || []).filter(
     (booking: any) => booking.status === "PENDING"
   );
 
-  // handler for update
   const handleStatusChange = async (bookingId: string, newStatus: string) => {
     try {
       await updateStatus({ bookingId, status: newStatus }).unwrap();
@@ -75,7 +71,7 @@ const Pending = () => {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
-          <p className="text-destructive">Failed to load data !</p>
+          <p className="text-destructive">Failed to load data!</p>
           <Button className="mt-4" onClick={() => window.location.reload()}>
             Retry
           </Button>
@@ -106,19 +102,22 @@ const Pending = () => {
             {bookings.length === 0 && (
               <TableRow>
                 <TableCell colSpan={7} className="text-center py-4">
-                  No confirmed bookings found
+                  No pending bookings found
                 </TableCell>
               </TableRow>
             )}
 
             {bookings.map((booking: any) => (
               <TableRow key={booking._id}>
-                <TableCell>{booking.tour?.title || "N/A"}</TableCell>
+                <TableCell>{booking.listing?.title || "N/A"}</TableCell>
                 <TableCell>{booking.tourist?.name || "N/A"}</TableCell>
-                <TableCell>{booking.date}</TableCell>
-                <TableCell>{booking.time}</TableCell>
+                <TableCell>
+                  {booking.date
+                    ? new Date(booking.date).toLocaleDateString()
+                    : "N/A"}
+                </TableCell>
+                <TableCell>{booking.time || "N/A"}</TableCell>
 
-                {/* SELECT Dropdown */}
                 <TableCell>
                   <Select
                     defaultValue={booking.status}
@@ -132,7 +131,7 @@ const Pending = () => {
                     <SelectContent>
                       <SelectItem value="PENDING">PENDING</SelectItem>
                       <SelectItem value="CONFIRMED">CONFIRMED</SelectItem>
-                      <SelectItem value="CANCELED">CANCELED</SelectItem>
+                      <SelectItem value="CANCELLED">CANCELLED</SelectItem>
                     </SelectContent>
                   </Select>
                 </TableCell>
@@ -151,7 +150,7 @@ const Pending = () => {
                   )}
                 </TableCell>
 
-                <TableCell>{booking.payment?.amount || "N/A"}</TableCell>
+                <TableCell>{booking.payment?.amount || "N/A"} Tk</TableCell>
               </TableRow>
             ))}
           </TableBody>

@@ -51,7 +51,6 @@ const MyTrips = () => {
   const handleReviewSubmit = async () => {
     if (!selectedBooking) return;
 
-    // Validate data before submission
     const listingId = selectedBooking.listing?._id;
     const guideId = selectedBooking.listing?.guide;
 
@@ -66,13 +65,6 @@ const MyTrips = () => {
       console.error("Missing guide ID:", selectedBooking);
       return;
     }
-
-    console.log("Submitting review:", {
-      listing: listingId,
-      guide: guideId,
-      rating,
-      comment,
-    });
 
     try {
       await createReview({
@@ -94,9 +86,6 @@ const MyTrips = () => {
   };
 
   const openReviewDialog = (booking: any) => {
-    // console.log("Opening review dialog for booking:", booking);
-    // console.log("Listing ID:", booking.listing?._id);
-    // console.log("Guide ID:", booking.listing?.guide);
     setSelectedBooking(booking);
     setIsDialogOpen(true);
   };
@@ -160,12 +149,10 @@ const MyTrips = () => {
 
   return (
     <div className="container mx-auto px-5 py-10">
-      {/* Header */}
       <div className="mb-8">
         <h1 className="text-4xl font-bold mb-2">My Bookings</h1>
       </div>
 
-      {/* Empty State */}
       {bookings.length === 0 ? (
         <Card className="shadow-none">
           <CardContent className="p-12 text-center">
@@ -181,7 +168,6 @@ const MyTrips = () => {
         </Card>
       ) : (
         <>
-          {/* Stats */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
             <Card className="shadow-none">
               <CardContent className="p-6">
@@ -237,7 +223,6 @@ const MyTrips = () => {
             </Card>
           </div>
 
-          {/* Bookings Table */}
           <Card className="shadow-none p-0">
             <Table>
               <TableHeader>
@@ -255,7 +240,6 @@ const MyTrips = () => {
               <TableBody>
                 {bookings.map((booking: any) => (
                   <TableRow key={booking._id}>
-                    {/* Tour Info */}
                     <TableCell>
                       <div className="flex items-center gap-3">
                         <div className="relative w-16 h-16 rounded-md overflow-hidden shrink-0">
@@ -279,7 +263,6 @@ const MyTrips = () => {
                       </div>
                     </TableCell>
 
-                    {/* Date & Time */}
                     <TableCell>
                       <div className="space-y-1">
                         <div className="flex items-center gap-2 text-sm">
@@ -302,7 +285,6 @@ const MyTrips = () => {
                       </div>
                     </TableCell>
 
-                    {/* Location */}
                     <TableCell>
                       <div className="flex items-center gap-2 text-sm">
                         <MapPin className="w-4 h-4 text-muted-foreground" />
@@ -310,7 +292,6 @@ const MyTrips = () => {
                       </div>
                     </TableCell>
 
-                    {/* Tourist */}
                     <TableCell>
                       <div className="text-sm">
                         <p className="font-medium">{booking.tourist?.name}</p>
@@ -320,14 +301,12 @@ const MyTrips = () => {
                       </div>
                     </TableCell>
 
-                    {/* Amount */}
                     <TableCell>
                       <p className="font-semibold text-primary">
                         {booking.payment?.amount} Tk
                       </p>
                     </TableCell>
 
-                    {/* Status */}
                     <TableCell>
                       <Badge
                         className={`${getStatusColor(
@@ -339,7 +318,6 @@ const MyTrips = () => {
                       </Badge>
                     </TableCell>
 
-                    {/* Payment Status */}
                     <TableCell>
                       <Badge
                         className={`${getPaymentStatusColor(
@@ -350,7 +328,6 @@ const MyTrips = () => {
                       </Badge>
                     </TableCell>
 
-                    {/* Actions */}
                     <TableCell className="text-right">
                       {booking.status === "CONFIRMED" ? (
                         <Button
@@ -374,7 +351,6 @@ const MyTrips = () => {
         </>
       )}
 
-      {/* Review Dialog */}
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
@@ -385,7 +361,6 @@ const MyTrips = () => {
           </DialogHeader>
 
           <div className="space-y-4">
-            {/* Tour Info */}
             {selectedBooking && (
               <div className="flex items-center gap-3 p-3 bg-muted rounded-lg">
                 <div className="relative w-16 h-16 rounded-md overflow-hidden shrink-0">
@@ -409,7 +384,6 @@ const MyTrips = () => {
               </div>
             )}
 
-            {/* Rating */}
             <div>
               <label className="text-sm font-medium mb-2 block">
                 Rating (1-5)
@@ -439,7 +413,6 @@ const MyTrips = () => {
               </div>
             </div>
 
-            {/* Comment */}
             <div>
               <label className="text-sm font-medium mb-2 block">
                 Your Review
@@ -452,7 +425,6 @@ const MyTrips = () => {
               />
             </div>
 
-            {/* Submit Button */}
             <Button
               onClick={handleReviewSubmit}
               disabled={isCreatingReview || !comment.trim()}

@@ -11,8 +11,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-
-import { useGetAllBookingsQuery } from "@/redux/features/booking/bookingApi";
+import { useGetGuideBookingsQuery } from "@/redux/features/listing/listingApi";
 
 type PaymentStatus = "PAID" | "UNPAID" | "CANCELLED" | "FAILED" | "REFUNDED";
 
@@ -34,9 +33,7 @@ const bookingColor: Record<BookingStatus, string> = {
 };
 
 const BookingsPage = () => {
-  const { data, isLoading, isError } = useGetAllBookingsQuery(undefined);
-
-  // console.log("Booking ===>", data);
+  const { data, isLoading, isError } = useGetGuideBookingsQuery({});
 
   if (isLoading) {
     return (
@@ -52,7 +49,7 @@ const BookingsPage = () => {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
-          <p className="text-destructive">Failed to load data !</p>
+          <p className="text-destructive">Failed to load data!</p>
           <Button className="mt-4" onClick={() => window.location.reload()}>
             Retry
           </Button>
@@ -61,7 +58,6 @@ const BookingsPage = () => {
     );
   }
 
-  // Filter only confirmed bookings
   const bookings = (data?.data || []).filter(
     (booking: any) => booking.status === "CONFIRMED"
   );
@@ -101,19 +97,13 @@ const BookingsPage = () => {
                 <TableRow key={booking._id}>
                   <TableCell>{booking.listing?.title || "N/A"}</TableCell>
                   <TableCell>{booking.tourist?.name || "N/A"}</TableCell>
-                  <TableCell>{booking.date}</TableCell>
                   <TableCell>
-                    {booking.time
-                      ? new Date(
-                          `1970-01-01T${booking.time}Z`
-                        ).toLocaleTimeString([], {
-                          hour: "2-digit",
-                          minute: "2-digit",
-                        })
-                      : "-"}
+                    {booking.date
+                      ? new Date(booking.date).toLocaleDateString()
+                      : "N/A"}
                   </TableCell>
+                  <TableCell>{booking.time || "N/A"}</TableCell>
 
-                  {/* Booking Status Badge */}
                   <TableCell>
                     <Badge
                       className={`${
@@ -124,7 +114,6 @@ const BookingsPage = () => {
                     </Badge>
                   </TableCell>
 
-                  {/* Payment Status Badge */}
                   <TableCell>
                     <Badge
                       className={`${
@@ -135,7 +124,7 @@ const BookingsPage = () => {
                     </Badge>
                   </TableCell>
 
-                  <TableCell>{booking.payment?.amount || "N/A"}</TableCell>
+                  <TableCell>{booking.payment?.amount || "N/A"} Tk</TableCell>
                 </TableRow>
               );
             })}

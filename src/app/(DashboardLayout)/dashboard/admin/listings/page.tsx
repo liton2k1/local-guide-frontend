@@ -133,7 +133,6 @@ const MyListings = () => {
     filters.minFee ||
     filters.maxFee;
 
-  // DELETE FUNCTION
   const handleDelete = async (id: string) => {
     try {
       await deleteListing(id).unwrap();
@@ -168,13 +167,11 @@ const MyListings = () => {
 
   return (
     <div className="lg:p-5">
-      {/* HEADER */}
       <div className="mb-5">
         <h1 className="text-3xl font-bold">All Listings</h1>
         <p className="text-muted-foreground mt-1">Manage your listings</p>
       </div>
 
-      {/* SEARCH BAR */}
       <div className="mb-5">
         <div className="relative">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5" />
@@ -195,9 +192,7 @@ const MyListings = () => {
         </div>
       </div>
 
-      {/* FILTERS */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
-        {/* Category Filter */}
         <Select
           onValueChange={(value) =>
             setFilters({
@@ -221,7 +216,6 @@ const MyListings = () => {
           </SelectContent>
         </Select>
 
-        {/* City Filter */}
         <Select
           onValueChange={(value) =>
             setFilters({
@@ -245,7 +239,6 @@ const MyListings = () => {
           </SelectContent>
         </Select>
 
-        {/* Language Filter */}
         <Select
           onValueChange={(value) =>
             setFilters({
@@ -269,7 +262,6 @@ const MyListings = () => {
           </SelectContent>
         </Select>
 
-        {/* Add Listing Button */}
         <Link href="/dashboard/admin/listings/add-listing">
           <Button className="w-full">
             <CirclePlus className="w-4 h-4 mr-2" />
@@ -278,7 +270,6 @@ const MyListings = () => {
         </Link>
       </div>
 
-      {/* PRICE RANGE FILTER */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
         <Input
           type="number"
@@ -304,20 +295,17 @@ const MyListings = () => {
         )}
       </div>
 
-      {/* RESULTS INFO */}
       {data?.meta && (
         <div className="mb-4 text-sm text-muted-foreground">
           Showing {tours.length} of {data.meta.total} Listings
         </div>
       )}
 
-      {/* TABLE */}
       <div className="border rounded-lg">
         <Table>
           <TableHeader>
             <TableRow>
               <TableHead>Title</TableHead>
-              {/* <TableHead>City</TableHead> */}
               <TableHead>Category</TableHead>
               <TableHead>Language</TableHead>
               <TableHead>Fee</TableHead>
@@ -376,7 +364,6 @@ const MyListings = () => {
                       </div>
                     </div>
                   </TableCell>
-                  {/* <TableCell>{tour.city}</TableCell> */}
                   <TableCell>
                     <Badge variant="outline">{tour.category}</Badge>
                   </TableCell>
@@ -425,7 +412,6 @@ const MyListings = () => {
         </Table>
       </div>
 
-      {/* PAGINATION */}
       {data?.meta && data.meta.totalPage > 1 && (
         <div className="flex justify-between items-center mt-4">
           <div className="text-sm text-muted-foreground">

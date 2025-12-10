@@ -21,7 +21,6 @@ const Hero = () => {
 
   return (
     <section className="relative overflow-hidden bg-linear-to-b to-secondary py-20">
-      {/* Gradient Blobs */}
       <div className="absolute inset-0">
         <div className="absolute top-0 left-1/4 w-64 sm:w-80 md:w-96 h-64 sm:h-80 md:h-96 bg-primary opacity-10 dark:opacity-20 blur-3xl rounded-full"></div>
         <div className="absolute bottom-0 right-1/4 w-64 sm:w-80 md:w-96 h-64 sm:h-80 md:h-96 bg-secondary opacity-10 dark:opacity-20 blur-3xl rounded-full"></div>
@@ -43,7 +42,6 @@ const Hero = () => {
           </p>
         </div>
 
-        {/* Search Bar */}
         <Card className="max-w-xl mx-auto shadow-none">
           <CardContent className="p-5">
             <form onSubmit={handleSearch}>

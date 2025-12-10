@@ -25,6 +25,7 @@ const COLORS = ["#6366f1", "#22c55e", "#ef4444", "#f59e0b"];
 const Dashboard = () => {
   const { data, isLoading, isError } = useGetMyBookingsQuery(undefined);
   const bookings = data?.data || [];
+  console.log("booking ==>", bookings)
 
   if (isLoading) {
     return (

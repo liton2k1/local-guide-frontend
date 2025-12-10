@@ -28,7 +28,6 @@ const WishlistPage = () => {
   const { data, isLoading } = useGetAllListingQuery({});
   const allListings = data?.data || [];
 
-  // Load wishlist from localStorage on mount
   useEffect(() => {
     setMounted(true);
     const savedWishlist = localStorage.getItem("tourWishlist");
@@ -53,7 +52,6 @@ const WishlistPage = () => {
     localStorage.removeItem("tourWishlist");
   };
 
-  // Filter listings to only show wishlist items
   const wishlistListings = allListings.filter((listing: any) =>
     wishlist.includes(listing._id)
   );

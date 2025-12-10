@@ -40,11 +40,7 @@ const bookingColor: Record<BookingStatus, string> = {
 const BookingsPage = () => {
   const [deleteListing] = useDeleteBookingMutation();
   const { data, isLoading, isError } = useGetAllBookingsQuery(undefined);
-  // const bookings = data?.data || [];
 
-  // console.log("Booking ===>", data);
-
-  // DELETE FUNCTION
   const handleDelete = async (id: string) => {
     try {
       await deleteListing(id).unwrap();
@@ -77,12 +73,9 @@ const BookingsPage = () => {
     );
   }
 
-  // Filter only confirmed bookings
   const bookings = (data?.data || []).filter(
     (booking: any) => booking.status === "CONFIRMED"
   );
-
-  console.log("Booking ===>", bookings);
 
   return (
     <div className="border rounded-lg p-5">
@@ -132,7 +125,6 @@ const BookingsPage = () => {
                       : "-"}
                   </TableCell>
 
-                  {/* Booking Status Badge */}
                   <TableCell>
                     <Badge
                       className={`${
@@ -143,7 +135,6 @@ const BookingsPage = () => {
                     </Badge>
                   </TableCell>
 
-                  {/* Payment Status Badge */}
                   <TableCell>
                     <Badge
                       className={`${

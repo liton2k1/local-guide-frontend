@@ -4,9 +4,7 @@ const Footer = () => {
   return (
     <footer className="border-t border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-900/50 py-12 transition-colors duration-300">
       <div className="container mx-auto px-4">
-        {/* Top Section */}
         <div className="grid md:grid-cols-4 gap-8 mb-8">
-          {/* Brand */}
           <div>
             <div className="flex items-center gap-2 mb-4">
               <Command className="w-10 h-10 text-primary" />
@@ -81,9 +79,8 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Bottom Section */}
         <div className="border-t border-gray-200 dark:border-gray-800 pt-8 text-center text-sm text-gray-600 dark:text-gray-500">
-          <p>© 2025 Local Guide. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Local Guide. All rights reserved.</p>
         </div>
       </div>
     </footer>

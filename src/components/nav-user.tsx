@@ -70,7 +70,6 @@ export default function UserMenu({ user }: UserMenuProps) {
       <DropdownMenuContent className="max-w-64" align="end">
         {user ? (
           <>
-            {/* USER INFO */}
             <DropdownMenuLabel className="flex items-center gap-2">
               <User size={16} className="opacity-60" />
               <span className="font-medium">{user.name || "Unnamed User"}</span>
@@ -85,7 +84,6 @@ export default function UserMenu({ user }: UserMenuProps) {
 
             <DropdownMenuSeparator />
 
-            {/* DASHBOARD */}
             <DropdownMenuItem
               className="flex items-center gap-2 cursor-pointer"
               onClick={handleDashboard}
@@ -96,7 +94,6 @@ export default function UserMenu({ user }: UserMenuProps) {
 
             <DropdownMenuSeparator />
 
-            {/* LOGOUT */}
             <DropdownMenuItem
               className="flex items-center gap-2 cursor-pointer"
               onClick={handleLogout}

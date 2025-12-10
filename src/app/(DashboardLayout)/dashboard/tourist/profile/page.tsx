@@ -58,7 +58,6 @@ const Profile = () => {
     },
   });
 
-  // Prefill form when profile data is loaded
   useEffect(() => {
     if (profileData?.data) {
       form.reset({
@@ -187,7 +186,6 @@ const Profile = () => {
               </div>
             </div>
 
-            {/* Edit Profile Button */}
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
               <DialogTrigger asChild>
                 <Button size="lg">Edit Profile</Button>
@@ -305,9 +303,7 @@ const Profile = () => {
         </CardContent>
       </Card>
 
-      {/* Profile Details Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {/* Contact Information Card */}
         <Card className="shadow-none">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -328,7 +324,6 @@ const Profile = () => {
           </CardContent>
         </Card>
 
-        {/* Location Card */}
         <Card className="shadow-none">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -342,7 +337,6 @@ const Profile = () => {
           </CardContent>
         </Card>
 
-        {/* Languages Card */}
         <Card className="shadow-none">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -356,7 +350,6 @@ const Profile = () => {
           </CardContent>
         </Card>
 
-        {/* Travel Preferences Card */}
         <Card className="shadow-none">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -382,7 +375,6 @@ const Profile = () => {
           </CardContent>
         </Card>
 
-        {/* Bio Card - Spans full width */}
         <Card className="md:col-span-2 shadow-none">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">

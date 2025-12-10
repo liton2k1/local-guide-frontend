@@ -155,7 +155,6 @@ const UpdateListing = () => {
           onSubmit={form.handleSubmit(onSubmit)}
           className="grid grid-cols-1 gap-5 border p-5 rounded-md"
         >
-          {/* ACTIVE / DEACTIVATE SELECT */}
           <FormField
             control={form.control}
             name="isActive"
@@ -183,7 +182,6 @@ const UpdateListing = () => {
             )}
           />
 
-          {/* TITLE & CATEGORY */}
           <div className="grid lg:grid-cols-2 gap-5">
             <FormField
               control={form.control}
@@ -213,7 +211,6 @@ const UpdateListing = () => {
             />
           </div>
 
-          {/* ITINERARY & FEE */}
           <div className="grid lg:grid-cols-2 gap-5">
             <FormField
               control={form.control}
@@ -242,7 +239,6 @@ const UpdateListing = () => {
             />
           </div>
 
-          {/* DURATION & MEETING POINT */}
           <div className="grid lg:grid-cols-2 gap-5">
             <FormField
               control={form.control}
@@ -271,7 +267,6 @@ const UpdateListing = () => {
             />
           </div>
 
-          {/* GROUP SIZE & CITY */}
           <div className="grid lg:grid-cols-2 gap-5">
             <FormField
               control={form.control}
@@ -300,7 +295,6 @@ const UpdateListing = () => {
             />
           </div>
 
-          {/* LANGUAGE & IMAGE UPLOAD */}
           <div className="grid lg:grid-cols-2 gap-5">
             <FormField
               control={form.control}
@@ -328,7 +322,6 @@ const UpdateListing = () => {
             </FormItem>
           </div>
 
-          {/* EXISTING IMAGES */}
           {existingImages.length > 0 && (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {existingImages.map((image, index) => (
@@ -352,7 +345,6 @@ const UpdateListing = () => {
             </div>
           )}
 
-          {/* NEW IMAGE PREVIEWS */}
           {newImagePreviews.length > 0 && (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {newImagePreviews.map((preview, index) => (
@@ -376,7 +368,6 @@ const UpdateListing = () => {
             </div>
           )}
 
-          {/* DESCRIPTION */}
           <FormField
             control={form.control}
             name="description"

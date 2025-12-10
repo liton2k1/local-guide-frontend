@@ -61,7 +61,6 @@ const ChangePassword = () => {
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-            {/* Old Password */}
             <FormField
               control={form.control}
               name="oldPassword"
@@ -80,7 +79,6 @@ const ChangePassword = () => {
               )}
             />
 
-            {/* New Password */}
             <FormField
               control={form.control}
               name="newPassword"
@@ -99,7 +97,6 @@ const ChangePassword = () => {
               )}
             />
 
-            {/* Submit Button */}
             <Button type="submit" className="w-full" disabled={isLoading}>
               {isLoading ? (
                 <>

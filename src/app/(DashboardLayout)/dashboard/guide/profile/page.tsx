@@ -67,7 +67,6 @@ const Profile = () => {
     },
   });
 
-  // Prefill form when profile data is loaded
   useEffect(() => {
     if (profileData?.data) {
       form.reset({
@@ -99,7 +98,6 @@ const Profile = () => {
     try {
       const formData = new FormData();
       Object.keys(values).forEach((key) => {
-        // Skip isActive field for non-admin users
         if (key === "isActive" && user.role !== "ADMIN") {
           return;
         }
@@ -131,7 +129,6 @@ const Profile = () => {
 
   return (
     <div className="max-w-6xl mx-auto p-6 space-y-6">
-      {/* Profile Header Card */}
       <Card className="shadow-none">
         <CardContent className="pt-6">
           <div className="flex flex-col md:flex-row items-center gap-6">
@@ -187,7 +184,6 @@ const Profile = () => {
               </div>
             </div>
 
-            {/* Edit Profile Button */}
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
               <DialogTrigger asChild>
                 <Button size="lg">Edit Profile</Button>
@@ -320,9 +316,7 @@ const Profile = () => {
         </CardContent>
       </Card>
 
-      {/* Profile Details Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {/* Contact Information Card */}
         <Card className="shadow-none">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -343,7 +337,6 @@ const Profile = () => {
           </CardContent>
         </Card>
 
-        {/* Location Card */}
         <Card className="shadow-none">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -357,7 +350,6 @@ const Profile = () => {
           </CardContent>
         </Card>
 
-        {/* Languages Card */}
         <Card className="shadow-none">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -371,7 +363,6 @@ const Profile = () => {
           </CardContent>
         </Card>
 
-        {/* Expertise Card */}
         <Card className="shadow-none">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -410,7 +401,6 @@ const Profile = () => {
           </CardContent>
         </Card>
 
-        {/* Daily Rate Card */}
         <Card className="shadow-none">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -429,7 +419,6 @@ const Profile = () => {
           </CardContent>
         </Card>
 
-        {/* Bio Card - Spans full width on larger screens */}
         <Card className="md:col-span-2 lg:col-span-1 shadow-none">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">

@@ -22,7 +22,7 @@ import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { Edit, Eye, CirclePlus, Search, X } from "lucide-react";
 import Image from "next/image";
-import { useGetAllListingQuery } from "@/redux/features/listing/listingApi";
+import { useGetMyListingsQuery } from "@/redux/features/listing/listingApi";
 
 interface Guide {
   _id: string;
@@ -58,7 +58,7 @@ const MyListings = () => {
     limit: 10,
   });
 
-  const { data, isLoading, isError } = useGetAllListingQuery({
+  const { data, isLoading, isError } = useGetMyListingsQuery({
     searchTerm: searchTerm || undefined,
     category: filters.category || undefined,
     city: filters.city || undefined,
@@ -137,7 +137,7 @@ const MyListings = () => {
     <div className="lg:p-5">
       {/* HEADER */}
       <div className="mb-5">
-        <h1 className="text-3xl font-bold">Tour Listings</h1>
+        <h1 className="text-3xl font-bold">My Tour Listings</h1>
         <p className="text-muted-foreground mt-1">Manage your tour listings</p>
       </div>
 

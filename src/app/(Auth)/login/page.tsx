@@ -68,7 +68,6 @@ const Login = () => {
               )}
             />
 
-            {/* Password */}
             <FormField
               control={form.control}
               name="password"

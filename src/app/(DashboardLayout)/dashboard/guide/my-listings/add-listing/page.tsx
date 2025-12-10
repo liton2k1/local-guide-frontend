@@ -49,21 +49,18 @@ const CreateListing = () => {
       const filesArray = Array.from(e.target.files);
       setImages(filesArray);
 
-      // Create preview URLs
       const previews = filesArray.map((file) => URL.createObjectURL(file));
       setImagePreviews(previews);
     }
   };
 
   const removeImage = (index: number) => {
-    // Revoke the URL to free up memory
     URL.revokeObjectURL(imagePreviews[index]);
 
     setImages(images.filter((_, i) => i !== index));
     setImagePreviews(imagePreviews.filter((_, i) => i !== index));
   };
 
-  // Cleanup preview URLs on unmount
   useEffect(() => {
     return () => {
       imagePreviews.forEach((url) => URL.revokeObjectURL(url));
@@ -74,7 +71,6 @@ const CreateListing = () => {
     try {
       const formData = new FormData();
 
-      // Append all form fields
       Object.keys(data).forEach((key) => {
         if (key === "isActive") {
           formData.append(key, data[key] ? "true" : "false");
@@ -83,7 +79,6 @@ const CreateListing = () => {
         }
       });
 
-      // Use "files" to match multer config: multerUpload.array("files")
       images.forEach((file) => {
         formData.append("files", file);
       });
@@ -119,7 +114,6 @@ const CreateListing = () => {
           className="grid grid-cols-1 gap-5 border p-5 rounded-md"
         >
           <div className="grid lg:grid-cols-2 gap-5">
-            {/* Title */}
             <FormField
               control={form.control}
               name="title"
@@ -141,7 +135,6 @@ const CreateListing = () => {
               )}
             />
 
-            {/* Category */}
             <FormField
               control={form.control}
               name="category"
@@ -159,7 +152,6 @@ const CreateListing = () => {
           </div>
 
           <div className="grid lg:grid-cols-2 gap-5">
-            {/* Itinerary */}
             <FormField
               control={form.control}
               name="itinerary"
@@ -174,7 +166,6 @@ const CreateListing = () => {
               )}
             />
 
-            {/* Fee */}
             <FormField
               control={form.control}
               name="fee"
@@ -195,7 +186,6 @@ const CreateListing = () => {
           </div>
 
           <div className="grid lg:grid-cols-2 gap-5">
-            {/* Duration */}
             <FormField
               control={form.control}
               name="duration"
@@ -211,7 +201,6 @@ const CreateListing = () => {
               )}
             />
 
-            {/* Meeting Point */}
             <FormField
               control={form.control}
               name="meetingPoint"
@@ -229,7 +218,6 @@ const CreateListing = () => {
           </div>
 
           <div className="grid lg:grid-cols-2 gap-5">
-            {/* Max Group Size */}
             <FormField
               control={form.control}
               name="maxGroupSize"
@@ -252,7 +240,6 @@ const CreateListing = () => {
               )}
             />
 
-            {/* City */}
             <FormField
               control={form.control}
               name="city"
@@ -270,7 +257,6 @@ const CreateListing = () => {
           </div>
 
           <div className="grid lg:grid-cols-2 gap-5">
-            {/* Language */}
             <FormField
               control={form.control}
               name="language"
@@ -286,7 +272,6 @@ const CreateListing = () => {
               )}
             />
 
-            {/* Images */}
             <FormItem>
               <FormLabel>Images</FormLabel>
               <FormControl>
@@ -300,7 +285,6 @@ const CreateListing = () => {
             </FormItem>
           </div>
 
-          {/* Image Previews */}
           {imagePreviews.length > 0 && (
             <div>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-2">
@@ -326,7 +310,6 @@ const CreateListing = () => {
             </div>
           )}
 
-          {/* Description */}
           <FormField
             control={form.control}
             name="description"

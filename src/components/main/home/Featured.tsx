@@ -90,7 +90,6 @@ const Featured = () => {
 
   return (
     <div className="container mx-auto px-5 mt-20">
-      {/* Featured Cities Section */}
       <h2 className="text-3xl font-bold mb-4 text-center">Featured Cities</h2>
       <p className="text-center text-muted-foreground mb-8 max-w-2xl mx-auto">
         Explore the most popular destinations in Bangladesh with local guides
@@ -113,12 +112,10 @@ const Featured = () => {
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-transparent" />
 
-                {/* City Icon */}
                 <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full p-2">
                   <CityIcon className="w-5 h-5 text-primary" />
                 </div>
 
-                {/* City Info Overlay */}
                 <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
                   <h3 className="text-xl font-bold mb-1">{city.name}</h3>
                   <p className="text-sm text-white/90 mb-2">{city.country}</p>

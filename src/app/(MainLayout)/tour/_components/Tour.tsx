@@ -310,7 +310,7 @@ const Tour = () => {
         </div>
 
         {listings.length === 0 ? (
-          <Card>
+          <Card className="shadow-none">
             <CardContent className="p-12 text-center">
               <p className="text-muted-foreground text-lg mb-4">
                 {hasActiveFilters
