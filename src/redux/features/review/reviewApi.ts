@@ -14,6 +14,14 @@ const reviewApi = baseApi.injectEndpoints({
             ],
         }),
 
+        getAllReviews: builder.query({
+            query: () => ({
+                url: "/review/get-all",
+                method: "GET",
+            }),
+            providesTags: ["Review"],
+        }),
+
         // Get all reviews
         getTourReviews: builder.query({
             query: (tourId: string) => ({
@@ -33,7 +41,6 @@ const reviewApi = baseApi.injectEndpoints({
                 rating: number;
                 comment: string;
             }) => {
-                console.log("API sending review data:", data);
                 return {
                     url: "/review/create",
                     method: "POST",
@@ -82,6 +89,7 @@ const reviewApi = baseApi.injectEndpoints({
 
 export const {
     useGetTourRatingQuery,
+    useGetAllReviewsQuery,
     useGetTourReviewsQuery,
     useCreateReviewMutation,
     useUpdateReviewMutation,

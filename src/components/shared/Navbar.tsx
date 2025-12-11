@@ -32,7 +32,6 @@ const Navbar = () => {
   return (
     <header className="bg-white dark:bg-gray-900 border-b sticky top-0 z-50">
       <div className="container mx-auto px-5 flex h-16 items-center justify-between gap-4">
-
         <div className="hidden lg:block">
           <div className="flex items-center gap-2">
             <Command className="lg:w-10 w-5 lg:h-10 h-5 text-primary" />
@@ -97,7 +96,7 @@ const Navbar = () => {
             <div className="flex items-center gap-2">
               <Command className="lg:w-10 w-5 lg:h-10 h-5 text-primary" />
               <span className="md:text-xl font-bold text-primary">
-                Healthcare
+                Local Guide
               </span>
             </div>
           </div>

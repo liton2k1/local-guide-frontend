@@ -5,6 +5,7 @@ import WhyChoose from "@/components/main/home/WhyChoose";
 import CTA from "@/components/main/home/CTA";
 import Stat from "@/components/main/home/Stat";
 import Guide from "@/components/main/home/Guide";
+import Testimonial from "@/components/main/home/Testimonial";
 
 export default function LocalGuideHomepage() {
   return (
@@ -15,6 +16,7 @@ export default function LocalGuideHomepage() {
       <Guide />
       <Popular />
       <WhyChoose />
+      <Testimonial />
       <CTA />
     </div>
   );
