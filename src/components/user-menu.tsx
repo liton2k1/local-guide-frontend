@@ -17,11 +17,12 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { useRouter } from "next/navigation";
-import { useAppDispatch } from "@/redux/hooks";
+// import { useAppDispatch } from "@/redux/hooks";
 import profile from "../../public/images/profile.png";
 import Image from "next/image";
-import { authApi } from "@/redux/features/auth/authApi";
+import { useLogoutMutation } from "@/redux/features/auth/authApi";
 import { toast } from "sonner";
+import Cookies from "js-cookie";
 
 export function NavUser({
   user,
@@ -34,12 +35,15 @@ export function NavUser({
 }) {
   const { isMobile } = useSidebar();
   const router = useRouter();
-  const dispatch = useAppDispatch();
-  const [logout] = authApi.useLogoutMutation();
+  // const dispatch = useAppDispatch();
+  // const [logout] = authApi.useLogoutMutation();
+  const [logout] = useLogoutMutation();
 
   const handleLogout = async () => {
     await logout(undefined).unwrap();
-    dispatch(authApi.util.resetApiState());
+    // dispatch(authApi.util.resetApiState());
+    Cookies.remove("frontendAccessToken");
+    Cookies.remove("frontendRefreshToken");
     toast.success("Logout successful");
     router.push("/login");
   };

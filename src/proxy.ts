@@ -8,7 +8,7 @@ interface DecodedToken {
 
 export function proxy(request: NextRequest) {
     const { pathname } = request.nextUrl;
-    const token = request.cookies.get('accessToken')?.value;
+    const token = request.cookies.get('frontendAccessToken')?.value;
 
     // Check if accessing any dashboard route
     if (pathname.startsWith('/dashboard')) {

@@ -17,6 +17,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { FieldValues, SubmitHandler, useForm } from "react-hook-form";
 import { toast } from "sonner";
+import Cookies from "js-cookie";
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -35,7 +36,11 @@ const Login = () => {
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
     try {
       const res = await login(data).unwrap();
-      if (res.success) {
+      const { accessToken, refreshToken } = res?.data || {};
+
+      if (res.success && accessToken && refreshToken) {
+        Cookies.set("frontendAccessToken", accessToken, { expires: 7 });
+        Cookies.set("frontendRefreshToken", refreshToken, { expires: 30 });
         toast.success("Logged in successfully !");
         router.push("/");
       }

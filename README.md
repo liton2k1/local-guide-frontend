@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Local Guide Platform
 
-## Getting Started
+A comprehensive local guide and tour booking platform connecting tourists with local tour guides.
 
-First, run the development server:
+---
+
+## 🌟 Features
+
+- **🔐 Secure Authentication** - JWT-based login with role-based access control
+- **👥 Multi-Role Dashboard** - Customized interfaces for Tourist, Guide, Admin
+- **🎨 Modern UI/UX** - Beautiful, accessible components with shadcn/ui and Tailwind CSS
+- **📱 Responsive Design** - Seamless experience across desktop, tablet, and mobile devices
+- **🔄 RTK Query** - Data fetching and caching
+- **✅ Form Validation** - Robust form handling with React Hook Form and Zod
+
+---
+
+## 🚀 Tech Stack
+
+| Technology          | Purpose                                            |
+| ------------------- | -------------------------------------------------- |
+| **Next.Js**         | UI library for building interactive interfaces     |
+| **TypeScript**      | Type-safe development and enhanced code quality    |
+| **RTK Query**       | Data fetching and caching                          |
+| **shadcn/ui**       | High-quality, accessible React components          |
+| **Tailwind CSS**    | Utility-first CSS framework for styling            |
+| **React Hook Form** | Performant form validation and handling            |
+| **Zod**             | DTypeScript-first schema validation                |
+| **Recharts**        | Composable charting library for data visualization |
+
+---
+
+## 🛠️ Installation & Setup
+
+### 1️⃣ Clone the Repository
+
+```bash
+git clone https://github.com/liton2k1/local-guide-frontend.git
+cd local-guide-frontend
+```
+
+### 2️⃣ Install Dependencies
+
+```bash
+npm install
+```
+
+### 3️⃣ Configure Environment Variables
+
+Create a `.env` file in the root directory:
+
+```bash
+cp .env.example .env
+```
+
+### 4️⃣ Run the Application
+
+**Development Mode:**
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+---
+
+### Base URL
+
+```
+http://localhost:5000/api/v1
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📝 License
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 👨‍💻 Author
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Liton**
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- GitHub: [@liton2k1](https://github.com/liton2k1)
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+<div align="center">
+  Made with ❤️ by Liton
+</div>

@@ -11,11 +11,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useRouter } from "next/navigation";
-import { useAppDispatch } from "@/redux/hooks";
 import Image from "next/image";
 import profile from "../../public/images/profile.png";
-import { authApi } from "@/redux/features/auth/authApi";
+import { useLogoutMutation } from "@/redux/features/auth/authApi";
 import { toast } from "sonner";
+import Cookies from "js-cookie";
 
 interface UserMenuProps {
   user?: {
@@ -28,12 +28,14 @@ interface UserMenuProps {
 
 export default function UserMenu({ user }: UserMenuProps) {
   const router = useRouter();
-  const dispatch = useAppDispatch();
-  const [logout] = authApi.useLogoutMutation();
+  // const dispatch = useAppDispatch();
+  const [logout] = useLogoutMutation();
 
   const handleLogout = async () => {
     await logout(undefined).unwrap();
-    dispatch(authApi.util.resetApiState());
+    Cookies.remove("frontendAccessToken");
+    Cookies.remove("frontendRefreshToken");
+    // dispatch(authApi.util.resetApiState());
     toast.success("Logout successful");
     router.push("/login");
   };
