@@ -4,14 +4,34 @@ A comprehensive local guide and tour booking platform connecting tourists with l
 
 ---
 
-## 🌟 Features
+## ✨ Features
 
-- **🔐 Secure Authentication** - JWT-based login with role-based access control
-- **👥 Multi-Role Dashboard** - Customized interfaces for Tourist, Guide, Admin
-- **🎨 Modern UI/UX** - Beautiful, accessible components with shadcn/ui and Tailwind CSS
-- **📱 Responsive Design** - Seamless experience across desktop, tablet, and mobile devices
-- **🔄 RTK Query** - Data fetching and caching
-- **✅ Form Validation** - Robust form handling with React Hook Form and Zod
+### Multi-Role System
+
+The platform supports three distinct user roles:
+
+#### 👨‍💼 Admin
+
+- Complete platform management and oversight
+- User management (guides and tourists)
+- Tour listing approval and moderation
+- Analytics and reporting dashboard
+
+#### 🧭 Guide
+
+- Create and manage tour listings
+- Manage bookings and confirmations
+- Track earnings and reviews
+
+#### 🎒 Tourist
+
+- Browse tours by location, category, and preferences
+- Advanced search and filtering options
+- View detailed tour information
+- Book tours based on availability
+- Rate and review tours
+- Save favorite tours
+- Secure payment processing
 
 ---
 
@@ -60,6 +80,7 @@ cp .env.example .env
 ```bash
 npm run dev
 ```
+
 ---
 
 ### Base URL
