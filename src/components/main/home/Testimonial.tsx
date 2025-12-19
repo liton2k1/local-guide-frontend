@@ -11,7 +11,7 @@ import { useGetAllReviewsQuery } from "@/redux/features/review/reviewApi";
 const Testimonial = () => {
   const { data, isLoading, isError } = useGetAllReviewsQuery(undefined);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [cardsToShow, setCardsToShow] = useState(3);
+  const [cardsToShow, setCardsToShow] = useState(4);
 
   useEffect(() => {
     const handleResize = () => {
@@ -20,7 +20,7 @@ const Testimonial = () => {
       } else if (window.innerWidth < 1024) {
         setCardsToShow(2);
       } else {
-        setCardsToShow(3);
+        setCardsToShow(4);
       }
     };
 

@@ -1,5 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { Award, Shield, Users } from "lucide-react";
+import { Award, Shield, Users, Star } from "lucide-react";
 
 const WhyChoose = () => {
   return (
@@ -7,7 +7,7 @@ const WhyChoose = () => {
       <h2 className="text-3xl font-bold mb-12 text-center">
         Why Choose LocalGuide
       </h2>
-      <div className="grid md:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
         {[
           {
             icon: Shield,
@@ -26,6 +26,12 @@ const WhyChoose = () => {
             title: "Easy Booking",
             description:
               "Simple booking process with instant confirmation and flexible cancellation options",
+          },
+          {
+            icon: Star,
+            title: "Top Ratings",
+            description:
+              "Highly rated guides and tours to ensure you always have an excellent experience",
           },
         ].map((feature, idx) => {
           const Icon = feature.icon;

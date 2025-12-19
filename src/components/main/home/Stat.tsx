@@ -13,7 +13,7 @@ const stats = [
 const Stat = () => {
   return (
     <div className="container mx-auto px-5 mt-20">
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
         {stats.map((stat, idx) => (
           <Card key={idx} className="shadow-none relative overflow-hidden">
             <div className="absolute inset-0 bg-linear-to-br from-primary/10 via-primary/5 to-transparent dark:from-primary/20 dark:via-primary/10 dark:to-transparent"></div>
@@ -29,9 +29,7 @@ const Stat = () => {
                 {stat.suffix}
               </div>
 
-              <div className="text-muted-foreground mt-1">
-                {stat.label}
-              </div>
+              <div className="text-muted-foreground mt-1">{stat.label}</div>
             </CardContent>
           </Card>
         ))}

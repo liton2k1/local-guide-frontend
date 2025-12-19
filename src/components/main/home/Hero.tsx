@@ -42,11 +42,19 @@ const Hero = () => {
             tours or become a guide today.
           </p>
 
-          <Link href="/register">
-            <Button className="mt-10">
-              Become a Guide <ArrowRight />
-            </Button>
-          </Link>
+          <div className="mt-10 flex flex-col lg:flex-row justify-center gap-5">
+            <Link href="/tour">
+              <Button variant="outline" className="w-full lg:w-auto">
+                Book a Tour <ArrowRight />
+              </Button>
+            </Link>
+
+            <Link href="/register">
+              <Button className="w-full lg:w-auto">
+                Become a Guide <ArrowRight />
+              </Button>
+            </Link>
+          </div>
         </div>
 
         <Card className="max-w-xl mx-auto shadow-none">
@@ -57,13 +65,13 @@ const Hero = () => {
                   <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5" />
                   <Input
                     type="text"
-                    placeholder="Search by city, category, or tour name..."
+                    placeholder="Search by city, category, name..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="pl-10"
                   />
                 </div>
-                <Button type="submit" size="lg">
+                <Button type="submit">
                   <Search className="w-4 h-4 mr-2" />
                   Search
                 </Button>
