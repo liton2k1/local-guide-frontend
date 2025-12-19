@@ -2,9 +2,10 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Search } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 const Hero = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -27,7 +28,7 @@ const Hero = () => {
       </div>
 
       <div className="container mx-auto px-5 relative z-10">
-        <div className="text-center mb-12">
+        <div className="text-center mb-10">
           <h1 className="text-5xl md:text-6xl font-bold mb-6">
             <span className="bg-linear-to-r from-foreground via-foreground/80 to-foreground/60 bg-clip-text text-transparent">
               Discover Hidden Gems with
@@ -40,6 +41,12 @@ const Hero = () => {
             Connect with passionate local guides for authentic experiences. Book
             tours or become a guide today.
           </p>
+
+          <Link href="/register">
+            <Button className="mt-10">
+              Become a Guide <ArrowRight />
+            </Button>
+          </Link>
         </div>
 
         <Card className="max-w-xl mx-auto shadow-none">
