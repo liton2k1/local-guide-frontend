@@ -36,9 +36,9 @@ const WhyChoose = () => {
         ].map((feature, idx) => {
           const Icon = feature.icon;
           return (
-            <Card key={idx} className="shadow-none">
+            <Card key={idx} className="shadow-none bg-linear-to-t from-primary/10 via-background to-background border">
               <CardContent className="p-6 text-center">
-                <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-full mb-4">
+                <div className="inline-flex items-center justify-center w-16 h-16 bg-linear-to-br from-primary/20 via-primary/10 to-transparent rounded-full mb-4">
                   <Icon className="w-8 h-8 text-primary" />
                 </div>
                 <h3 className="text-xl font-bold mb-3">{feature.title}</h3>

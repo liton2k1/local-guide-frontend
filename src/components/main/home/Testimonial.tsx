@@ -3,7 +3,7 @@
 "use client";
 import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Star, Quote, ChevronLeft, ChevronRight } from "lucide-react";
+import { Star, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
 import { useGetAllReviewsQuery } from "@/redux/features/review/reviewApi";
@@ -112,28 +112,7 @@ const Testimonial = () => {
               >
                 <Card className="shadow-none p-0 h-full">
                   <CardContent className="p-6">
-                    <div className="mb-4">
-                      <Quote className="w-10 h-10 text-primary/20" />
-                    </div>
-
-                    <div className="flex items-center gap-1 mb-4">
-                      {[1, 2, 3, 4, 5].map((star) => (
-                        <Star
-                          key={star}
-                          className={`w-4 h-4 ${
-                            star <= review.rating
-                              ? "fill-yellow-400 text-yellow-400"
-                              : "text-gray-300"
-                          }`}
-                        />
-                      ))}
-                    </div>
-
-                    <p className="text-foreground mb-6 line-clamp-4">
-                      {review.comment}
-                    </p>
-
-                    <div className="flex items-center gap-3 pt-4 border-t">
+                    <div className="flex items-center gap-3 border-b pb-3">
                       <Avatar className="w-12 h-12">
                         <AvatarImage
                           src={review.tourist?.profilePic || "/placeholder.jpg"}
@@ -152,6 +131,23 @@ const Testimonial = () => {
                         </p>
                       </div>
                     </div>
+
+                    <div className="flex items-center gap-1 my-3">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <Star
+                          key={star}
+                          className={`w-4 h-4 ${
+                            star <= review.rating
+                              ? "fill-yellow-400 text-yellow-400"
+                              : "text-gray-300"
+                          }`}
+                        />
+                      ))}
+                    </div>
+
+                    <p className="text-foreground mb-6 line-clamp-4">
+                      {review.comment}
+                    </p>
 
                     <div className="flex items-center gap-2 mt-3 pt-3 border-t">
                       <Avatar className="w-8 h-8">

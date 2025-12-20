@@ -146,7 +146,7 @@ const Guide = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
         {featuredGuides.map((guide) => (
-          <Card key={guide.id} className="shadow-none p-0">
+          <Card key={guide.id} className="shadow-none p-0 overflow-hidden">
             <div className="relative pt-8 pb-4 bg-linear-to-b from-muted/50 to-muted flex justify-center">
               <div className="relative">
                 <Image

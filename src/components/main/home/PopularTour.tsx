@@ -15,7 +15,7 @@ const PopularTour = () => {
         <Skeleton className="h-9 w-64 mx-auto mb-2" />
         <Skeleton className="h-9 w-96 mx-auto mb-8" />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {[1, 2, 3].map((i) => (
+          {[1, 2, 3, 4].map((i) => (
             <Card key={i} className="overflow-hidden shadow-none p-0">
               <Skeleton className="h-64 w-full" />
             </Card>
@@ -58,7 +58,7 @@ const PopularTour = () => {
       };
     })
     .sort((a: any, b: any) => b.averageRating - a.averageRating)
-    .slice(0, 3);
+    .slice(0, 4);
 
   if (topRatedTours.length === 0) {
     return (

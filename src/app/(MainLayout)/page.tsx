@@ -10,7 +10,7 @@ import PopularDestination from "@/components/main/home/PopularDestination";
 
 export default function LocalGuideHomepage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div>
       <Hero />
       <Stat />
       <PopularTour />
