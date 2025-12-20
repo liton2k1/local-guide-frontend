@@ -2,7 +2,15 @@ import { Suspense } from "react";
 import Tour from "./_components/Tour";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+
 export const dynamic = "force-dynamic";
+
+// SEO
+export const metadata = {
+  title: "Explore Amazing Tours | Local Guide",
+  description:
+    "Discover the best tours and travel experiences to plan your perfect trip.",
+};
 
 export default function Page() {
   return (

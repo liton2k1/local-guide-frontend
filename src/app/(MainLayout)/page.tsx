@@ -8,6 +8,13 @@ import Guide from "@/components/main/home/Guide";
 import Testimonial from "@/components/main/home/Testimonial";
 import PopularDestination from "@/components/main/home/PopularDestination";
 
+// SEO
+export const metadata = {
+  title: "Local Guide | Explore Tours and Destinations",
+  description:
+    "Discover the best tours, guides, and destinations. Plan your perfect trip with our expert local guides and travel experiences.",
+};
+
 export default function LocalGuideHomepage() {
   return (
     <div>

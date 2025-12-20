@@ -3,6 +3,13 @@ import Hero from "@/components/main/contact/Hero";
 import ContactInfo from "@/components/main/contact/ContactInfo";
 import ContactDepartment from "@/components/main/contact/ContactDepartment";
 
+// SEO
+export const metadata = {
+  title: "Contact Us | Local Guide",
+  description:
+    "Get in touch with us! Contact our team for inquiries, support, or more information about our services.",
+};
+
 export default function Contact() {
   return (
     <div>

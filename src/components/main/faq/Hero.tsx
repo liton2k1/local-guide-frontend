@@ -1,0 +1,30 @@
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
+
+const Hero = () => {
+  return (
+    <div className="bg-accent">
+      <div className="container mx-auto px-5 text-center py-20">
+        <h1 className="text-4xl font-bold mb-4">Frequently Asked Questions</h1>
+        <p className="text-muted-foreground text-lg">
+          Find answers to the most common questions about our platform, tours,
+          bookings, guides, and support.
+        </p>
+        <div className="space-x-5">
+          <Link href="/tour">
+            <Button variant="outline" className="mt-6" size="lg">
+              Book a Tour
+            </Button>
+          </Link>
+          <Link href="/register">
+            <Button className="mt-6" size="lg">
+              Become a Guide
+            </Button>
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Hero;
