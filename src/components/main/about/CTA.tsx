@@ -10,7 +10,7 @@ const CTA = () => {
       <p className="text-muted-foreground mb-6">
         Find your perfect guide and start your journey today.
       </p>
-      <Link href="/guides">
+      <Link href="/tour">
         <Button size="lg">Explore Tour</Button>
       </Link>
     </div>

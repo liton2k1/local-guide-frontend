@@ -23,6 +23,7 @@ const navigationLinks = [
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
   { href: "/faq", label: "FAQ" },
+  { href: "/privacy-policy", label: "Privacy Policy" },
   { href: "/register", label: "Register" },
 ];
 

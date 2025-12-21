@@ -12,12 +12,16 @@ const Hero = () => {
         </p>
         <div className="space-x-5">
           <Link href="/tour">
-            <Button variant="outline" className="mt-6" size="lg">
+            <Button
+              variant="outline"
+              className="w-full md:w-auto mt-5"
+              size="lg"
+            >
               Book a Tour
             </Button>
           </Link>
           <Link href="/register">
-            <Button className="mt-6" size="lg">
+            <Button className="w-full md:w-auto mt-5" size="lg">
               Become a Guide
             </Button>
           </Link>
